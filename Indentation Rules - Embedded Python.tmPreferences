@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Indentation Rules - Embedded Python</string>
+	<key>scope</key>
+	<string>meta.embedded.block.python source.python</string>
+	<key>settings</key>
+	<dict>
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?x)
+			^[ \t]*
+			(?:
+				(?:
+					  init|python|translate
+					| if|elif|else|for|while|try|except|finally|with|def|class|match|case|async[ \t]+(?:def|for|with)
+				)\b
+			)
+			[^#\n]*:[ \t]*(?:\#.*)?$
+		]]></string>
+		<key>unIndentedLinePattern</key>
+		<string>^\s*(?:#.*)?$</string>
+		<key>disableIndentNextLinePattern</key>
+		<string></string>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Indentation Rules</string>
+	<key>scope</key>
+	<string>source.renpy</string>
+	<key>settings</key>
+	<dict>
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?x)
+			^[ \t]*
+			(?:
+				(?:
+					  label|screen|transform|style|layeredimage|image|init|python|menu|translate|camera|show|scene
+					| testcase|testsuite|setup|teardown|(?:before|after)[ \t]+(?:testcase|testsuite)
+					| always|attribute|group|block|parallel|contains|choice|on|at
+					| text|add|frame|fixed|window|viewport|vpgrid|grid|vbox|hbox|side|button|textbutton|imagebutton|imagemap|drag|draggroup|nearrect|dismiss|areapicker|mousearea|bar|vbar|hotbar|hotspot|use|showif
+					| if|elif|else|IF|ELIF|ELSE|for|while|try|except|finally|with|def|class|match|case|async[ \t]+(?:def|for|with)
+				)\b
+				| (?:"[^"]*"|'[^']*')
+			)
+			[^#\n]*:[ \t]*(?:\#.*)?$
+		]]></string>
+		<key>decreaseIndentPattern</key>
+		<string><![CDATA[(?x)
+			^[ \t]*
+			(?:case|elif|else|ELIF|ELSE|except|finally)\b.*:(?!=)
+		]]></string>
+		<key>unIndentedLinePattern</key>
+		<string>^\s*(?:#.*)?$</string>
+		<key>disableIndentNextLinePattern</key>
+		<string></string>
+	</dict>
+</dict>
+</plist>

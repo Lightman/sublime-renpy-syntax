@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Symbol List</string>
+	<key>scope</key>
+	<string>source.renpy entity.name.function.label.renpy, source.renpy entity.name.function.label.builtin.renpy, source.renpy entity.name.function.screen.renpy, source.renpy entity.name.function.screen.builtin.renpy, source.renpy entity.name.function.test.renpy, source.renpy entity.name.type.transform.renpy, source.renpy entity.name.type.style.renpy, source.renpy entity.name.type.layeredimage.renpy</string>
+	<key>settings</key>
+	<dict>
+		<key>showInSymbolList</key>
+		<integer>1</integer>
+		<key>showInIndexedSymbolList</key>
+		<integer>1</integer>
+	</dict>
+</dict>
+</plist>

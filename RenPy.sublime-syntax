@@ -1,0 +1,1430 @@
+%YAML 1.2
+---
+# Ren'Py 8.6+ Syntax Definition for Sublime Text 4
+# Targets Sublime Text 4's built-in scope:source.python for embedded Python blocks.
+name: Ren'Py
+file_extensions:
+  - rpy
+  - rpym
+first_line_match: '^#!\s*/.*\brenpy\b'
+scope: source.renpy
+version: 2
+
+variables:
+  id: '[[:alpha:]_]\w*'
+  dotted_id: '[[:alpha:]_]\w*(?:\.[[:alpha:]_]\w*)*'
+  image_component: '[-\p{L}\p{M}\p{N}_]+'
+  header_before_colon: '(?:[^#\n"'']|"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*'')*'
+  state_prefix: '(?:selected_)?(?:activate_|hover_|idle_|insensitive_)'
+  builtin_labels: '(?:start|quit|after_load|splashscreen|before_main_menu|main_menu|after_warp|hide_windows)'
+  builtin_audio_channels: '(?:music|sound|voice|audio)'
+  builtin_characters: '(?:adv|nvl|narrator|name_only|centered|vcentered)'
+  builtin_namespaces: '(?:renpy|config|gui|build|persistent|preferences|achievement|store|style|theme|ui|audio|layeredimage|im|anim|define)'
+  atl_warpers: '(?:linear|ease|easein|easeout|ease_back|ease_bounce|ease_circ|ease_cubic|ease_elastic|ease_expo|ease_quad|ease_quart|ease_quint|easein_back|easein_bounce|easein_circ|easein_cubic|easein_elastic|easein_expo|easein_quad|easein_quart|easein_quint|easeout_back|easeout_bounce|easeout_circ|easeout_cubic|easeout_elastic|easeout_expo|easeout_quad|easeout_quart|easeout_quint)'
+  atl_events: '(?:start|show|replace|hide|replaced|update|hover|idle|selected_hover|selected_idle)'
+  atl_properties: '(?:_reset|additive|align|alignaround|alpha|anchor|anchorangle|anchoraround|anchorradius|angle|around|blend|blur|corner1|corner2|crop|crop_relative|debug|delay|events|fit|fps|gl_anisotropic|gl_blend_func|gl_color_mask|gl_cull_face|gl_depth|gl_drawable_resolution|gl_mipmap|gl_pixel_perfect|gl_texture_scaling|gl_texture_scaling_tex0|gl_texture_scaling_tex1|gl_texture_scaling_tex2|gl_texture_scaling_tex3|gl_texture_wrap|gl_texture_wrap_tex0|gl_texture_wrap_tex1|gl_texture_wrap_tex2|gl_texture_wrap_tex3|matrixanchor|matrixcolor|matrixtransform|maxsize|mesh|mesh_pad|nearest|offset|orientation|perspective|point_to|pos|radius|rotate|rotate_pad|shader|show_cancels_hide|size|subpixel|transform_anchor|u_lod_bias|u_renpy_alpha|u_renpy_blur_log2|u_renpy_dissolve|u_renpy_dissolve_multiplier|u_renpy_dissolve_offset|u_renpy_mask_multiplier|u_renpy_mask_offset|u_renpy_matrixcolor|u_renpy_over|u_renpy_solid_color|xalign|xanchor|xanchoraround|xaround|xcenter|xoffset|xpan|xpos|xrotate|xsize|xtile|xycenter|xysize|xzoom|yalign|yanchor|yanchoraround|yaround|ycenter|yoffset|ypan|ypos|yrotate|ysize|ytile|yzoom|zoom|zpos|zrotate|zzoom)'
+  style_properties: '(?:activate_sound|adjust_spacing|aft_bar|aft_gutter|align|alt|altruby_style|anchor|antialias|area|axis|background|bar_invert|bar_resizing|bar_vertical|base_bar|black_color|bold|bottom_bar|bottom_gutter|bottom_margin|bottom_padding|box_align|box_first_spacing|box_justify|box_layout|box_reverse|box_spacing|box_wrap|box_wrap_spacing|caret|child|clipping|color|debug|drop_shadow|drop_shadow_color|emoji_font|enable_hover|extra_alt|first_indent|first_spacing|fit_first|focus_mask|focus_rect|font|font_features|fore_bar|fore_gutter|foreground|group_alt|hinting|hover_sound|hyperlink_functions|instance|italic|justify|kerning|key_events|keyboard_focus|keyboard_focus_insets|language|layout|left_bar|left_gutter|left_margin|left_padding|line_leading|line_overlap_split|line_spacing|margin|maximum|min_width|minimum|minwidth|mipmap|modal|mouse|newline_indent|offset|order_reverse|outline_scaling|outlines|padding|pos|prefer_emoji|reading_order|rest_indent|right_bar|right_gutter|right_margin|right_padding|ruby_line_leading|ruby_style|shaper|size|size_group|slow_abortable|slow_cps|slow_cps_multiplier|slow_speed|spacing|strikethrough|subpixel|subtitle_width|text_align|text_y_fudge|textalign|textshader|thumb|thumb_align|thumb_offset|thumb_shadow|time_policy|top_bar|top_gutter|top_margin|top_padding|underline|unscrollable|vertical|xalign|xanchor|xcenter|xfill|xfit|xmargin|xmaximum|xminimum|xoffset|xpadding|xpos|xsize|xspacing|xycenter|xysize|yalign|yanchor|ycenter|yfill|yfit|ymargin|ymaximum|yminimum|yoffset|ypadding|ypos|ysize|yspacing)'
+  screen_base_properties: '(?:action|activate_sound|activated|adjustment|allow|allow_underfull|alpha|alt|alternate|alternate_keysym|arguments|arrowkeys|at|auto|bottom_to_top|cache|caption|capture|caret_blink|changed|child_size|clicked|cols|copypaste|default|default_focus|drag_handle|drag_joined|drag_name|drag_offscreen|drag_raise|draggable|dragged|dragging|drop_allowable|droppable|dropped|edgescroll|exclude|extra_alt|finished|focus|focus_mask|ground|group_alt|height|hover|hovered|icon_extra_alt|icon_group_alt|icon_tooltip|id|idle|image_style|insensitive|invert_offsets|keysym|layer|length|mask|min_overlap|modal|mouse_drop|mousewheel|multiline|pagekeys|persist|pixel_width|position|predict|prefer_screen_to_id|prefer_top|preferred_side|prefix|properties|range|rect|released|repeat|right_to_left|roll_forward|rows|safe|scope|scrollbars|selected|selected_hover|selected_idle|selected_insensitive|sensitive|slow|slow_done|snapped|spacing|style|style_group|style_prefix|style_suffix|substitute|suffix|text_extra_alt|text_group_alt|text_safe|text_style|text_tooltip|tooltip|transpose|unhovered|value|variant|width|xadjustment|xinitial|yadjustment|yinitial|zorder)'
+  screen_prefixed_properties: '(?:|activate_|hover_|idle_|insensitive_|selected_|selected_activate_|selected_hover_|selected_idle_|selected_insensitive_)(?:_reset|additive|adjust_spacing|align|alignaround|alpha|alt|anchor|anchorangle|anchoraround|anchorradius|angle|antialias|area|around|axis|background|bar_invert|bar_resizing|bar_vertical|base_bar|black_color|blend|blur|bold|bottom_bar|bottom_gutter|bottom_margin|bottom_padding|box_align|box_justify|box_layout|box_reverse|box_wrap|box_wrap_spacing|caret|child|clipping|color|corner1|corner2|crop|crop_relative|debug|delay|drop_shadow|drop_shadow_color|emoji_font|events|first_indent|first_spacing|fit|fit_first|focus_mask|font|font_features|foreground|fps|gl_anisotropic|gl_blend_func|gl_color_mask|gl_cull_face|gl_depth|gl_drawable_resolution|gl_mipmap|gl_pixel_perfect|gl_texture_scaling|gl_texture_scaling_tex0|gl_texture_scaling_tex1|gl_texture_scaling_tex2|gl_texture_scaling_tex3|gl_texture_wrap|gl_texture_wrap_tex0|gl_texture_wrap_tex1|gl_texture_wrap_tex2|gl_texture_wrap_tex3|hinting|hyperlink_functions|instance|italic|justify|kerning|key_events|keyboard_focus|keyboard_focus_insets|language|layout|left_bar|left_gutter|left_margin|left_padding|line_leading|line_overlap_split|line_spacing|margin|matrixanchor|matrixcolor|matrixtransform|maximum|maxsize|mesh|mesh_pad|min_width|minimum|minwidth|mipmap|modal|mouse|nearest|newline_indent|offset|order_reverse|orientation|outline_scaling|outlines|padding|perspective|point_to|pos|prefer_emoji|radius|rest_indent|right_bar|right_gutter|right_margin|right_padding|rotate|rotate_pad|ruby_style|shader|shaper|show_cancels_hide|size|size_group|slow_abortable|slow_cps|slow_cps_multiplier|sound|spacing|strikethrough|subpixel|text_align|text_y_fudge|textalign|textshader|thumb|thumb_align|thumb_offset|thumb_shadow|top_bar|top_gutter|top_margin|top_padding|transform_anchor|underline|unscrollable|vertical|xalign|xanchor|xanchoraround|xaround|xcenter|xfill|xfit|xmargin|xmaximum|xminimum|xoffset|xpadding|xpan|xpos|xrotate|xsize|xspacing|xtile|xycenter|xysize|xzoom|yalign|yanchor|yanchoraround|yaround|ycenter|yfill|yfit|ymargin|ymaximum|yminimum|yoffset|ypadding|ypan|ypos|yrotate|ysize|yspacing|ytile|yzoom|zoom|zpos|zrotate|zzoom)'
+  screen_scrollbar_properties: '(?:scrollbar_|vscrollbar_)(?:|activate_|hover_|idle_|insensitive_|selected_|selected_activate_|selected_hover_|selected_idle_|selected_insensitive_)(?:align|alt|anchor|area|bar_invert|bar_resizing|bar_vertical|base_bar|bottom_bar|bottom_gutter|clipping|debug|keyboard_focus|left_bar|left_gutter|maximum|minimum|mouse|offset|pos|right_bar|right_gutter|thumb|thumb_align|thumb_offset|thumb_shadow|top_bar|top_gutter|unscrollable|xalign|xanchor|xcenter|xfill|xmaximum|xminimum|xoffset|xpos|xsize|xycenter|xysize|yalign|yanchor|ycenter|yfill|ymaximum|yminimum|yoffset|ypos|ysize)'
+  screen_side_properties: 'side_(?:|activate_|hover_|idle_|insensitive_|selected_|selected_activate_|selected_hover_|selected_idle_|selected_insensitive_)(?:align|alt|anchor|area|clipping|debug|maximum|minimum|offset|pos|spacing|xalign|xanchor|xcenter|xfill|xmaximum|xminimum|xoffset|xpos|xsize|xycenter|xysize|yalign|yanchor|ycenter|yfill|ymaximum|yminimum|yoffset|ypos|ysize)'
+  screen_text_properties: 'text_(?:|activate_|hover_|idle_|insensitive_|selected_|selected_activate_|selected_hover_|selected_idle_|selected_insensitive_)(?:adjust_spacing|align|alt|anchor|antialias|area|axis|black_color|bold|clipping|color|debug|drop_shadow|drop_shadow_color|emoji_font|first_indent|font|font_features|hinting|hyperlink_functions|instance|italic|justify|kerning|language|layout|line_leading|line_overlap_split|line_spacing|maximum|min_width|minimum|minwidth|mipmap|newline_indent|offset|outline_scaling|outlines|pos|prefer_emoji|rest_indent|ruby_style|shaper|size|slow_abortable|slow_cps|slow_cps_multiplier|strikethrough|text_align|text_y_fudge|textalign|textshader|underline|vertical|xalign|xanchor|xcenter|xfill|xmaximum|xminimum|xoffset|xpos|xsize|xycenter|xysize|yalign|yanchor|ycenter|yfill|ymaximum|yminimum|yoffset|ypos|ysize)'
+  screen_viewport_properties: 'viewport_(?:|activate_|hover_|idle_|insensitive_|selected_|selected_activate_|selected_hover_|selected_idle_|selected_insensitive_)(?:align|alt|anchor|area|clipping|debug|maximum|minimum|offset|pos|xalign|xanchor|xcenter|xfill|xmaximum|xminimum|xoffset|xpos|xsize|xycenter|xysize|yalign|yanchor|ycenter|yfill|ymaximum|yminimum|yoffset|ypos|ysize)'
+  screen_actions: '(?:Action|AnimatedValue|At|BarValue|Call|CaptureFocus|Character|ClearFocus|Color|Composite|Confirm|Crop|DictValue|DisableAllInputValues|Dissolve|DownloadSync|Drag|DragGroup|DynamicCharacter|EndReplay|Fade|FieldValue|FileAction|FileCurrentPage|FileCurrentScreenshot|FileDelete|FileJson|FileLoad|FileLoadable|FileNewest|FilePage|FilePageName|FilePageNext|FilePagePrevious|FileSave|FileSaveName|FileScreenshot|FileSlotName|FileTakeScreenshot|FileTime|FileUsedSlots|Frame|Function|Gallery|GamepadCalibrate|GamepadExists|GetFocusRect|Help|Hide|HideInterface|If|ImageDissolve|InvertSelected|Jump|Language|LayeredImageProxy|MainMenu|Matrix|MixerValue|Model|MouseMove|Movie|MultiPersistent|MusicRoom|NoRollback|Notify|NullAction|OpenDirectory|OpenURL|Pause|PauseAudio|Play|PlayCharacterVoice|Position|Preference|Queue|QuickLoad|QuickSave|Quit|Replay|Return|RollForward|Rollback|ScreenVariableValue|Screenshot|Scroll|SelectedIf|SensitiveIf|SetCharacterVolume|SetDict|SetField|SetLocalVariable|SetMixer|SetScreenVariable|SetVariable|SetVoiceMute|Show|ShowMenu|ShowTransient|SideImage|Skip|Solid|SpeechBubble|Sprite|SpriteManager|Start|StaticValue|Stop|Style|Sync|Text|ToggleDict|ToggleField|ToggleFocus|ToggleLocalVariable|ToggleScreenVariable|ToggleVariable|ToggleVoiceMute|Tooltip|Transform|UploadSync|VariableValue|VoiceReplay|With|XScrollValue|YScrollValue)'
+  python_keywords: '(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)'
+  python_builtins: '(?:abs|aiter|all|anext|any|ascii|bin|bool|breakpoint|bytearray|bytes|callable|chr|classmethod|compile|complex|delattr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|locals|map|max|memoryview|min|next|object|oct|open|ord|pow|print|property|range|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|vars|zip|__import__)'
+
+contexts:
+  main:
+    - include: comments
+    - include: top-level-statements
+    - include: common-statements
+    - include: say-statements
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  # ---------------------------------------------------------------------------
+  # Comments & Folding Regions
+  # ---------------------------------------------------------------------------
+  comments:
+    - match: '^([ \t]*)(#[ \t]*(?:end)?region)\b(.*)$'
+      scope: comment.line.number-sign.renpy
+      captures:
+        2: punctuation.definition.tag.region.renpy
+    - match: '#'
+      scope: punctuation.definition.comment.renpy
+      push:
+        - meta_scope: comment.line.number-sign.renpy
+        - match: '\b(?:TODO|FIXME|NOTE|XXX|HACK|BUG)\b'
+          scope: keyword.codetag.notation.renpy
+        - match: '$'
+          pop: 1
+
+  # ---------------------------------------------------------------------------
+  # Top-Level Ren'Py Statements
+  # ---------------------------------------------------------------------------
+  top-level-statements:
+    # rpy directives (e.g., rpy python 3, rpy monologue single|double|none)
+    - match: '^([ \t]*)(rpy)[ \t]+(python)[ \t]+(\d+)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.directive.renpy
+        3: keyword.declaration.python.renpy
+        4: constant.numeric.integer.renpy
+        5: comment.line.number-sign.renpy
+    - match: '^([ \t]*)(rpy)[ \t]+(monologue)[ \t]+(single|double|none)\b[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.directive.renpy
+        3: keyword.other.monologue.renpy
+        4: constant.language.renpy
+        5: comment.line.number-sign.renpy
+
+    # init offset = [-+]N
+    - match: '^([ \t]*)(init)[ \t]+(offset)[ \t]*(=)[ \t]*([+-]?\d+)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.init.renpy
+        3: keyword.other.offset.renpy
+        4: keyword.operator.assignment.renpy
+        5: constant.numeric.integer.renpy
+        6: comment.line.number-sign.renpy
+
+    # init [priority] python [early] [hide] [in store]:
+    - include: python-blocks
+
+    # init [priority]:
+    - match: '^([ \t]*)(init)(?:[ \t]+([+-]?\d+))?[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.init.renpy
+        3: constant.numeric.integer.renpy
+        4: punctuation.section.block.begin.renpy
+        5: comment.line.number-sign.renpy
+      push: init-block
+
+    # define / default
+    - include: define-default
+
+    # label
+    - match: '^([ \t]*)(label)\b'
+      captures:
+        2: storage.type.function.label.renpy
+      push: [renpy-block, label-header]
+
+    # screen
+    - match: '^([ \t]*)(screen)\b'
+      captures:
+        2: storage.type.screen.renpy
+      push: [screen-block, screen-header]
+
+    # transform
+    - match: '^([ \t]*)(transform)\b'
+      captures:
+        2: storage.type.transform.renpy
+      push: [atl-block, transform-header]
+
+    # style (block form vs single-line form)
+    - match: '^([ \t]*)(style)[ \t]+({{id}})\b(?={{header_before_colon}}:[ \t]*(?:#.*)?$)'
+      captures:
+        2: storage.type.style.renpy
+        3: entity.name.type.style.renpy
+      push: [style-block, style-header]
+    - match: '^([ \t]*)(style)[ \t]+({{id}})\b'
+      captures:
+        2: storage.type.style.renpy
+        3: entity.name.type.style.renpy
+      push: style-header
+
+    # layeredimage
+    - match: '^([ \t]*)(layeredimage)\b'
+      captures:
+        2: storage.type.layeredimage.renpy
+      push: [layeredimage-block, layeredimage-header]
+
+    # image (ATL block form vs assignment form)
+    - match: '^([ \t]*)(image)\b(?={{header_before_colon}}:[ \t]*(?:#.*)?$)'
+      captures:
+        2: keyword.declaration.image.renpy
+      push: [atl-block, image-header]
+    - match: '^([ \t]*)(image)\b'
+      captures:
+        2: keyword.declaration.image.renpy
+      push: image-header
+
+    # translate
+    - include: translate-statements
+
+    # Ren'Py 8.5 Automated Testing DSL (testcase / testsuite)
+    - include: test-declarations
+
+  # ---------------------------------------------------------------------------
+  # Common Statements (valid inside labels, menus, conditionals, init, etc.)
+  # ---------------------------------------------------------------------------
+  common-statements:
+    - include: python-blocks
+    - include: one-line-python
+    - include: define-default
+    - include: menu-statement
+    - include: ingame-statements
+    - include: conditionals
+
+  # ---------------------------------------------------------------------------
+  # Python Blocks & One-Line Python (embeds Sublime's built-in source.python)
+  # ---------------------------------------------------------------------------
+  python-blocks:
+    - match: '^([ \t]*)(?:(init)(?:[ \t]+([+-]?\d+))?[ \t]+)?(python)(?:[ \t]+(early))?(?:[ \t]+(hide))?(?:[ \t]+(in)[ \t]+({{dotted_id}}))?[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.init.renpy
+        3: constant.numeric.integer.renpy
+        4: keyword.declaration.python.renpy
+        5: storage.modifier.renpy
+        6: storage.modifier.renpy
+        7: keyword.control.flow.in.renpy
+        8: entity.name.namespace.renpy
+        9: punctuation.section.block.begin.renpy
+        10: comment.line.number-sign.renpy
+      embed: scope:source.python
+      embed_scope: meta.embedded.block.python source.python
+      escape: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))(?![ \t]*(?:"""|''''''|```))(?=[ \t]*(?:(?:label|screen|transform|style|layeredimage|image|init|menu|translate|testcase|testsuite|rpy|show|scene|hide|jump|call|with|pause|return|pass|play|queue|stop|camera|window|voice|nvl|python|define|default|extend|if|elif|else|for|while|IF|ELIF|ELSE|add|frame|fixed|vbox|hbox|grid|vpgrid|viewport|side|text|textbutton|imagebutton|button|bar|vbar|input|key|timer|use|has|on|showif|nearrect|dismiss|areapicker|drag|draggroup|mousearea|modal|tag|style_prefix|zorder|layer|sensitive|transclude|advance|click|assert|screenshot|run|skip|scroll|keysym|type|setup|teardown|before|after)\b|\$|["''`]|{{id}}(?:[ \t]+(?:@|-?{{image_component}}))*[ \t]*["''`]))'
+    # Fallback for near-miss python block headers (e.g. non-canonical modifier order)
+    - match: '^([ \t]*)(?:(init)(?:[ \t]+([+-]?\d+))?[ \t]+)?(python)\b'
+      captures:
+        2: keyword.declaration.init.renpy
+        3: constant.numeric.integer.renpy
+        4: keyword.declaration.python.renpy
+
+  one-line-python:
+    - match: '^([ \t]*)(\$)[ \t]*'
+      captures:
+        2: keyword.operator.python.renpy
+      embed: scope:source.python
+      embed_scope: meta.embedded.line.python source.python
+      escape: '(?<!\\)\r?\n'
+
+  init-block:
+    - meta_scope: meta.block.init.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: top-level-statements
+    - include: common-statements
+    - include: say-statements
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  renpy-block:
+    - meta_scope: meta.block.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: top-level-statements
+    - include: common-statements
+    - include: say-statements
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  # ---------------------------------------------------------------------------
+  # define / default
+  # ---------------------------------------------------------------------------
+  define-default:
+    - match: '^([ \t]*)(define)(?:[ \t]+([+-]?\d+))?[ \t]+({{dotted_id}}(?:\[(?:[^\[\]''"\n]|''(?:\\.|[^''\\])*''|"(?:\\.|[^"\\])*"|\[[^\]\n]*\])*\])*)[ \t]*(\+=|\|=|=)'
+      captures:
+        2: keyword.declaration.renpy
+        3: constant.numeric.integer.renpy
+        4: entity.name.variable.renpy
+        5: keyword.operator.assignment.renpy
+      push: python-expr-eol
+    - match: '^([ \t]*)(default)(?:[ \t]+([+-]?\d+))?[ \t]+({{dotted_id}})[ \t]*(=)'
+      captures:
+        2: keyword.declaration.renpy
+        3: constant.numeric.integer.renpy
+        4: entity.name.variable.renpy
+        5: keyword.operator.assignment.renpy
+      push: python-expr-eol
+    - match: '^([ \t]*)(define|default)\b'
+      captures:
+        2: keyword.declaration.renpy
+      push: python-expr-eol
+
+  # ---------------------------------------------------------------------------
+  # label
+  # ---------------------------------------------------------------------------
+  label-header:
+    - meta_scope: meta.function.label.renpy
+    - match: '\b(hide)\b'
+      scope: storage.modifier.renpy
+    - match: '({{id}})?(\.)({{id}})\b'
+      scope: entity.name.function.label.renpy
+      captures:
+        2: punctuation.accessor.dot.renpy
+    - match: '\b{{builtin_labels}}\b'
+      scope: entity.name.function.label.builtin.renpy support.function.builtin.renpy
+    - match: '\b{{id}}\b'
+      scope: entity.name.function.label.renpy
+    - match: '\('
+      scope: punctuation.section.parameters.begin.renpy
+      push: python-parameters
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # image
+  # ---------------------------------------------------------------------------
+  image-header:
+    - meta_scope: meta.statement.image.renpy
+    - match: '='
+      scope: keyword.operator.assignment.renpy
+      set: python-expr-eol
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - match: '\b(at|with)\b'
+      scope: keyword.control.flow.renpy
+    - match: '{{image_component}}'
+      scope: entity.name.type.image.renpy
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # menu
+  # ---------------------------------------------------------------------------
+  menu-statement:
+    - match: '^([ \t]*)(menu)\b'
+      captures:
+        2: keyword.control.flow.menu.renpy
+      push: [menu-block, menu-header]
+
+  menu-header:
+    - meta_scope: meta.statement.menu.renpy
+    - match: '\('
+      scope: punctuation.section.arguments.begin.renpy
+      push: python-paren-group
+    - match: '({{id}})?(\.)({{id}})\b'
+      captures:
+        1: entity.name.function.menu.renpy
+        2: punctuation.accessor.dot.renpy
+        3: entity.name.function.menu.renpy
+    - match: '\b{{id}}\b'
+      scope: entity.name.function.menu.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  menu-block:
+    - meta_scope: meta.block.menu.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - match: '^([ \t]*)(set)\b'
+      captures:
+        2: keyword.other.set.renpy
+      push: python-expr-eol
+    # Choice option: "Option text" [(args)] [if cond]:
+    - match: '^([ \t]*)(?=(?:"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|"""(?:\\.|[^\\])*?"""|''''''(?:\\.|[^\\])*?'''''')[^\n]*:[ \t]*(?:#.*)?$)'
+      push: [renpy-block, menu-option-header]
+    - include: say-statements
+    - include: common-statements
+
+  menu-option-header:
+    - meta_scope: meta.menu.option.renpy
+    - include: renpy-strings
+    - match: '\b(if)\b'
+      scope: keyword.control.conditional.renpy
+    - match: ':(?!=)'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # In-Game / Story Statements
+  # ---------------------------------------------------------------------------
+  ingame-statements:
+    # show (ATL block vs single-line)
+    - match: '^([ \t]*)(show)\b(?={{header_before_colon}}:[ \t]*(?:#.*)?$)'
+      captures:
+        2: keyword.control.flow.show.renpy
+      push: [atl-block, show-header]
+    - match: '^([ \t]*)(show)\b'
+      captures:
+        2: keyword.control.flow.show.renpy
+      push: show-header
+
+    # scene (ATL block vs single-line)
+    - match: '^([ \t]*)(scene)\b(?={{header_before_colon}}:[ \t]*(?:#.*)?$)'
+      captures:
+        2: keyword.control.flow.scene.renpy
+      push: [atl-block, show-header]
+    - match: '^([ \t]*)(scene)\b'
+      captures:
+        2: keyword.control.flow.scene.renpy
+      push: show-header
+
+    # camera (ATL block vs single-line)
+    - match: '^([ \t]*)(camera)\b(?={{header_before_colon}}:[ \t]*(?:#.*)?$)'
+      captures:
+        2: keyword.control.flow.camera.renpy
+      push: [atl-block, camera-header]
+    - match: '^([ \t]*)(camera)\b'
+      captures:
+        2: keyword.control.flow.camera.renpy
+      push: camera-header
+
+    # hide
+    - match: '^([ \t]*)(hide)\b'
+      captures:
+        2: keyword.control.flow.hide.renpy
+      push: hide-header
+
+    # window show / hide / auto
+    - match: '^([ \t]*)(window)\b'
+      captures:
+        2: keyword.other.window.renpy
+      push: window-header
+
+    # nvl show / hide / clear
+    - match: '^([ \t]*)(nvl)[ \t]+(show|hide|clear)\b'
+      captures:
+        2: keyword.other.nvl.renpy
+        3: keyword.control.flow.renpy
+      push: python-expr-eol
+
+    # voice sustain / voice "file"
+    - match: '^([ \t]*)(voice)[ \t]+(sustain)\b'
+      captures:
+        2: keyword.other.voice.renpy
+        3: keyword.control.flow.renpy
+    - match: '^([ \t]*)(voice)\b'
+      captures:
+        2: keyword.other.voice.renpy
+      push: python-expr-eol
+
+    # play / queue / stop audio
+    - match: '^([ \t]*)(play|queue)[ \t]+(?:({{builtin_audio_channels}})|({{id}}))\b'
+      captures:
+        2: keyword.control.flow.audio.renpy
+        3: support.type.audio.channel.renpy
+        4: entity.name.type.audio.channel.renpy
+      push: audio-args
+    - match: '^([ \t]*)(stop)[ \t]+(?:({{builtin_audio_channels}})|({{id}}))\b'
+      captures:
+        2: keyword.control.flow.audio.renpy
+        3: support.type.audio.channel.renpy
+        4: entity.name.type.audio.channel.renpy
+      push: audio-args
+
+    # jump
+    - match: '^([ \t]*)(jump)\b'
+      captures:
+        2: keyword.control.flow.jump.renpy
+      push: jump-call-args
+
+    # call
+    - match: '^([ \t]*)(call)\b'
+      captures:
+        2: keyword.control.flow.call.renpy
+      push: jump-call-args
+
+    # with / pause / return / pass
+    - match: '^([ \t]*)(with|pause|return)\b'
+      captures:
+        2: keyword.control.flow.renpy
+      push: python-expr-eol
+    - match: '^([ \t]*)(pass)\b'
+      captures:
+        2: keyword.control.flow.pass.renpy
+
+  show-header:
+    - meta_scope: meta.statement.show.renpy
+    - match: '\b(screen)\b(?:[ \t]+(?!expression\b)({{id}}))?'
+      captures:
+        1: keyword.other.screen.renpy
+        2: variable.function.screen.renpy
+    - match: '\b(layer|expression|at|as|behind|onlayer|zorder|with|nopredict)\b'
+      scope: keyword.control.flow.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  camera-header:
+    - meta_scope: meta.statement.camera.renpy
+    - match: '\b(at|with)\b'
+      scope: keyword.control.flow.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  hide-header:
+    - meta_scope: meta.statement.hide.renpy
+    - match: '\b(screen)\b(?:[ \t]+(?!expression\b)({{id}}))?'
+      captures:
+        1: keyword.other.screen.renpy
+        2: variable.function.screen.renpy
+    - match: '\b(onlayer|with|expression)\b'
+      scope: keyword.control.flow.renpy
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  window-header:
+    - meta_scope: meta.statement.window.renpy
+    - match: '\b(show|hide|auto)\b'
+      scope: keyword.control.flow.renpy
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  audio-args:
+    - meta_scope: meta.statement.audio.renpy
+    - match: '\b(fadeout|fadein|volume|loop|noloop|if_changed|channel)\b'
+      scope: variable.parameter.audio.renpy
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  jump-call-args:
+    - meta_scope: meta.statement.jump-call.renpy
+    - match: '\b(screen)\b(?:[ \t]+(?!expression\b)({{id}}))?'
+      captures:
+        1: keyword.other.screen.renpy
+        2: variable.function.screen.renpy
+    - match: '\b(expression|pass|from|with|nopredict|onlayer|zorder|as)\b'
+      scope: keyword.control.flow.renpy
+    - match: '({{id}})?(\.)({{id}})\b'
+      captures:
+        1: variable.function.label.renpy
+        2: punctuation.accessor.dot.renpy
+        3: variable.function.label.renpy
+    - match: '\b{{builtin_labels}}\b'
+      scope: support.function.builtin.renpy
+    - match: '({{id}})(?=[ \t]*(?:\(|from\b|with\b|$|#))'
+      scope: variable.function.label.renpy
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # Conditionals & Loops (if / elif / else / while / for / legacy IF / ELIF / ELSE)
+  # ---------------------------------------------------------------------------
+  conditionals:
+    - match: '^([ \t]*)(if|elif|else|while|for|IF|ELIF|ELSE)\b'
+      captures:
+        2: keyword.control.flow.renpy
+      push: [renpy-block, condition-to-colon]
+
+  condition-to-colon:
+    - match: ':(?!=)'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # Say / Dialogue Statements
+  # ---------------------------------------------------------------------------
+  say-statements:
+    # extend "more dialogue"
+    - match: '^([ \t]*)(extend)\b(?=[ \t]*(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      captures:
+        2: keyword.other.extend.renpy
+      push: say-line-tail
+    # Built-in special characters (narrator, adv, nvl, centered, vcentered, name_only)
+    - match: '^([ \t]*)({{builtin_characters}})\b(?=(?:[ \t]+(?:@|-?{{image_component}}))*[ \t]*(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      captures:
+        2: variable.language.character.renpy
+      push: say-attributes-and-tail
+    # Character say: e happy @ blush "Hello!" (multiple=2) with dissolve nointeract
+    - match: '^([ \t]*)((?:character\.)?{{id}})\b(?=(?:[ \t]+(?:@|-?{{image_component}}))*[ \t]*(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      captures:
+        2: variable.other.character.renpy
+      push: say-attributes-and-tail
+    # Quoted speaker say: "Speaker" "Dialogue"
+    - match: '^([ \t]*)(?="(?:[^"\\]|\\.)*"[ \t]+(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      push: say-line-tail
+    # Narrator say / monologue
+    - match: '^([ \t]*)(?=(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      push: say-line-tail
+
+  say-attributes-and-tail:
+    - meta_scope: meta.statement.say.renpy
+    - match: '(?=(?:r|R)?(?:"""|''''''|```|"|''|`))'
+      set: say-line-tail
+    - match: '@'
+      scope: keyword.operator.temporary-attribute.renpy
+    - match: '-?{{image_component}}'
+      scope: entity.name.tag.attribute.renpy
+    - match: '$'
+      pop: 1
+
+  say-line-tail:
+    - meta_scope: meta.statement.say.renpy
+    - include: renpy-strings
+    - match: '\b(with|nointeract|id)\b'
+      scope: keyword.control.flow.renpy
+    - match: '\('
+      scope: punctuation.section.arguments.begin.renpy
+      push: python-paren-group
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # ATL (Animation and Transformation Language)
+  # ---------------------------------------------------------------------------
+  transform-header:
+    - meta_scope: meta.function.transform.renpy
+    - match: '[+-]?\d+\b'
+      scope: constant.numeric.integer.renpy
+    - match: '\b{{dotted_id}}\b'
+      scope: entity.name.type.transform.renpy
+    - match: '\('
+      scope: punctuation.section.parameters.begin.renpy
+      push: python-parameters
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  atl-block:
+    - meta_scope: meta.block.atl.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: atl-statements
+
+  atl-statements:
+    # ATL block statements
+    - match: '^([ \t]*)(block|parallel|contains|choice)\b'
+      captures:
+        2: keyword.control.flow.atl.renpy
+      push: atl-header-line
+    - match: '^([ \t]*)(on)\b'
+      captures:
+        2: keyword.control.flow.on.renpy
+      push: atl-on-header
+    - match: '^([ \t]*)(if|elif|else)\b'
+      captures:
+        2: keyword.control.conditional.renpy
+      push: condition-to-colon
+    # ATL single-line statements
+    - match: '^([ \t]*)(animation|pass|repeat|time|pause|with|inherit)\b'
+      captures:
+        2: keyword.control.flow.atl.renpy
+    - match: '^([ \t]*)(event)[ \t]+({{id}})\b'
+      captures:
+        2: keyword.other.event.renpy
+        3: entity.name.function.event.renpy
+    - match: '^([ \t]*)(function)[ \t]+({{dotted_id}})\b'
+      captures:
+        2: keyword.other.function.renpy
+        3: variable.function.renpy
+    # Built-in warpers
+    - match: '(?<!\.)\b{{atl_warpers}}\b'
+      scope: support.function.warper.atl.renpy
+    # Special ATL keywords
+    - match: '(?<!\.)\b(?:warp|circles|clockwise|counterclockwise|knot|with)\b'
+      scope: keyword.other.atl.renpy
+    # Built-in ATL properties + shader uniforms (u_*) + gl_texture_*
+    - include: atl-property-names
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  atl-header-line:
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: atl-property-names
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  atl-on-header:
+    - match: '\b{{atl_events}}\b'
+      scope: support.function.event.renpy
+    - match: '\b{{id}}\b'
+      scope: entity.name.function.event.renpy
+    - match: ','
+      scope: punctuation.separator.sequence.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  atl-property-names:
+    - match: '(?<!\.)\b{{atl_properties}}\b'
+      scope: entity.other.attribute-name.atl.renpy support.type.property-name.atl.renpy
+    - match: '(?<!\.)\b(?:u_\w+|gl_texture_(?:wrap|scaling)_\w+)\b'
+      scope: entity.other.attribute-name.atl.renpy support.type.property-name.atl.renpy
+
+  # ---------------------------------------------------------------------------
+  # Screen Language
+  # ---------------------------------------------------------------------------
+  screen-header:
+    - meta_scope: meta.function.screen.renpy
+    - match: '\b{{builtin_labels}}\b'
+      scope: entity.name.function.screen.builtin.renpy support.function.builtin.renpy
+    - match: '\b{{id}}\b'
+      scope: entity.name.function.screen.renpy
+    - match: '\('
+      scope: punctuation.section.parameters.begin.renpy
+      push: python-parameters
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  screen-block:
+    - meta_scope: meta.block.screen.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: python-blocks
+    - include: one-line-python
+    - include: define-default
+    # Inline ATL block inside screen: `at transform:`
+    - match: '^([ \t]*)(at)[ \t]+(transform)[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.control.flow.at.renpy
+        3: storage.type.transform.renpy
+        4: punctuation.section.block.begin.renpy
+        5: comment.line.number-sign.renpy
+      push: atl-block
+    # Screen widget with inline `at transform:` at EOL
+    - match: '^([ \t]*)(?=(?:add|areapicker|bar|button|dismiss|drag|draggroup|fixed|frame|grid|hbox|hotbar|hotspot|imagebutton|imagemap|input|label|mousearea|nearrect|null|side|text|textbutton|use|vbar|vbox|viewport|vpgrid|window)\b{{header_before_colon}}\bat[ \t]+transform[ \t]*:[ \t]*(?:#.*)?$)'
+      push: [atl-block, screen-at-transform-line]
+    # Screen control flow
+    - match: '^([ \t]*)(if|elif|else|for|showif)\b'
+      captures:
+        2: keyword.control.flow.renpy
+      push: condition-to-colon
+    # Screen statements & displayables
+    - match: '(?<!\.)\b(?:add|areapicker|bar|button|default|dismiss|drag|draggroup|fixed|frame|grid|has|hbox|hotbar|hotspot|imagebutton|imagemap|input|key|label|mousearea|nearrect|null|on|sensitive|showif|side|tag|text|textbutton|timer|transclude|use|vbar|vbox|viewport|vpgrid|window)\b'
+      scope: keyword.other.screen.renpy
+    # Special screen properties & ATL keywords
+    - match: '(?<!\.)\b(?:action|at|hovered|unhovered|clicked|dragged|dropped|released|value|modal|style|style_prefix|style_group|style_suffix|zorder|tooltip|variant|layer|roll_forward|id|focus)\b'
+      scope: variable.parameter.screen.renpy
+    - match: '(?<!\.)\b(?:warp|circles|clockwise|counterclockwise|knot)\b'
+      scope: keyword.other.atl.renpy
+    - match: '(?<!\.)\b{{atl_warpers}}\b'
+      scope: support.function.warper.atl.renpy
+    # Generated Ren'Py 8.6.2 screen properties
+    - include: screen-property-names
+    - include: atl-property-names
+    # Built-in screen actions & values
+    - match: '(?<!\.)\b{{screen_actions}}\b'
+      scope: support.function.renpy
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  screen-at-transform-line:
+    - match: '\b(at)[ \t]+(transform)[ \t]*(:)'
+      captures:
+        1: keyword.control.flow.at.renpy
+        2: storage.type.transform.renpy
+        3: punctuation.section.block.begin.renpy
+      pop: 1
+    - match: '(?<!\.)\b(?:add|areapicker|bar|button|dismiss|drag|draggroup|fixed|frame|grid|has|hbox|hotbar|hotspot|imagebutton|imagemap|input|label|mousearea|nearrect|null|side|text|textbutton|use|vbar|vbox|viewport|vpgrid|window)\b'
+      scope: keyword.other.screen.renpy
+    - include: screen-property-names
+    - include: atl-property-names
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  screen-property-names:
+    - match: '(?<!\.)\b{{screen_base_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+    - match: '(?<!\.)\b{{screen_prefixed_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+    - match: '(?<!\.)\b{{screen_scrollbar_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+    - match: '(?<!\.)\b{{screen_side_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+    - match: '(?<!\.)\b{{screen_text_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+    - match: '(?<!\.)\b{{screen_viewport_properties}}\b'
+      scope: support.type.property-name.screen.renpy entity.other.attribute-name.screen.renpy
+
+  # ---------------------------------------------------------------------------
+  # Style Language
+  # ---------------------------------------------------------------------------
+  style-header:
+    - meta_scope: meta.statement.style.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: style-clauses
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  style-block:
+    - meta_scope: meta.block.style.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: style-clauses
+
+  style-clauses:
+    - match: '\b(is|take)[ \t]+({{id}})\b'
+      captures:
+        1: keyword.other.style.renpy
+        2: entity.name.type.style.base.renpy
+    - match: '\b(clear|variant)\b'
+      scope: keyword.other.style.renpy
+    - match: '\b(del)[ \t]+((?:{{state_prefix}})?{{style_properties}}|properties)\b'
+      captures:
+        1: keyword.other.style.renpy
+        2: support.type.property-name.style.renpy
+    - match: '(?<!\.)\b(?:(?:{{state_prefix}})?{{style_properties}}|properties)\b'
+      scope: support.type.property-name.style.renpy entity.other.attribute-name.style.renpy
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  # ---------------------------------------------------------------------------
+  # LayeredImage Sublanguage (Ren'Py 7.x – 8.4+)
+  # ---------------------------------------------------------------------------
+  layeredimage-header:
+    - meta_scope: meta.statement.layeredimage.renpy
+    - match: '{{image_component}}'
+      scope: entity.name.type.layeredimage.renpy
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  layeredimage-block:
+    - meta_scope: meta.block.layeredimage.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    # Standalone `image:` or `at transform:` opening an ATL block
+    - match: '^([ \t]*)(image)[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.image.renpy
+        3: punctuation.section.block.begin.renpy
+        4: comment.line.number-sign.renpy
+      push: atl-block
+    - match: '^([ \t]*)(at)[ \t]+(transform)[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.control.flow.at.renpy
+        3: storage.type.transform.renpy
+        4: punctuation.section.block.begin.renpy
+        5: comment.line.number-sign.renpy
+      push: atl-block
+    # Inline `always ... at transform:` / `attribute ... at transform:` / `always ... image:`
+    - match: '^([ \t]*)(?=(?:always|attribute|group)\b[^#\n]*(?:\bat[ \t]+transform|\bimage)[ \t]*:[ \t]*(?:#.*)?$)'
+      push: [atl-block, layeredimage-atl-trigger-line]
+    # Layeredimage structural keywords
+    - match: '^([ \t]*)(always|pass)\b'
+      captures:
+        2: keyword.control.flow.layeredimage.renpy
+    - match: '^([ \t]*)(attribute)[ \t]+({{image_component}})'
+      captures:
+        2: keyword.declaration.attribute.renpy
+        3: entity.name.type.layeredimage.attribute.renpy
+    - match: '^([ \t]*)(group)(?:[ \t]+(multiple)\b)?(?:[ \t]+({{image_component}}))?'
+      captures:
+        2: keyword.declaration.group.renpy
+        3: storage.modifier.renpy
+        4: entity.name.type.layeredimage.group.renpy
+    - match: '^([ \t]*)(if|elif|else)\b'
+      captures:
+        2: keyword.control.conditional.renpy
+      push: condition-to-colon
+    # Ren'Py 8.4 `when` boolean attribute expression
+    - include: layeredimage-when
+    # Layeredimage keywords & properties
+    - match: '(?<!\.)\b(variant|prefix)[ \t]+({{image_component}})(?![\w(.\["''])'
+      captures:
+        1: keyword.other.layeredimage.renpy
+        2: entity.name.type.layeredimage.variant.renpy
+    - match: '(?<!\.)\b(?:at|default|auto|multiple|null|variant|prefix|image)\b'
+      scope: keyword.other.layeredimage.renpy
+    - match: '(?<!\.)\b(?:if_all|if_any|if_not|image_format|format_function|attribute_function|offer_screen|clipping|box_align|box_justify|box_layout|box_wrap|box_wrap_spacing|box_reverse|justify|order_reverse|spacing|first_spacing|fit_first|xfit|yfit|alt|area|maximum|xmaximum|ymaximum|minimum|xminimum|yminimum|xfill|yfill)\b'
+      scope: support.type.property-name.layeredimage.renpy entity.other.attribute-name.layeredimage.renpy
+    - include: atl-property-names
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  layeredimage-atl-trigger-line:
+    - match: '\b(at)[ \t]+(transform)[ \t]*(:)'
+      captures:
+        1: keyword.control.flow.at.renpy
+        2: storage.type.transform.renpy
+        3: punctuation.section.block.begin.renpy
+      pop: 1
+    - match: '\b(image)[ \t]*(:)'
+      captures:
+        1: keyword.declaration.image.renpy
+        2: punctuation.section.block.begin.renpy
+      pop: 1
+    - match: '\b(always)\b'
+      scope: keyword.control.flow.layeredimage.renpy
+    - match: '\b(attribute)[ \t]+({{image_component}})'
+      captures:
+        1: keyword.declaration.attribute.renpy
+        2: entity.name.type.layeredimage.attribute.renpy
+    - match: '\b(group)(?:[ \t]+(multiple)\b)?(?:[ \t]+({{image_component}}))?'
+      captures:
+        1: keyword.declaration.group.renpy
+        2: storage.modifier.renpy
+        3: entity.name.type.layeredimage.group.renpy
+    - include: layeredimage-when
+    - match: '(?<!\.)\b(?:default|auto|multiple|null|variant|prefix|if_all|if_any|if_not)\b'
+      scope: keyword.other.layeredimage.renpy
+    - include: atl-property-names
+    - include: renpy-strings
+    - include: python-inline-expression
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  layeredimage-when:
+    - match: '(?<!\.)\b(when)\b'
+      scope: keyword.control.conditional.when.renpy
+      push:
+        - meta_scope: meta.layeredimage.when.renpy
+        - match: '\b(?:and|or|not)\b'
+          scope: keyword.operator.logical.renpy
+        - match: '\('
+          scope: punctuation.section.parens.begin.renpy
+          push: layeredimage-when-parens
+        - match: '(?=[#:])|$'
+          pop: 1
+        - match: '\b(?:default|auto|at|null|variant|prefix|if_all|if_any|if_not|image)\b'
+          pop: 1
+        - match: '(?=["''`])'
+          pop: 1
+        - match: '{{image_component}}'
+          scope: entity.name.type.layeredimage.attribute.renpy
+          push:
+            - match: '[ \t]+(?=(?:and|or)\b)'
+              pop: 1
+            - match: '(?=[#:\)]|$)'
+              pop: 2
+            - match: '[ \t]+'
+              pop: 2
+
+  layeredimage-when-parens:
+    - match: '\)'
+      scope: punctuation.section.parens.end.renpy
+      pop: 1
+    - match: '\('
+      scope: punctuation.section.parens.begin.renpy
+      push: layeredimage-when-parens
+    - match: '\b(?:and|or|not)\b'
+      scope: keyword.operator.logical.renpy
+    - match: '{{image_component}}'
+      scope: entity.name.type.layeredimage.attribute.renpy
+    - match: '$'
+      pop: 1
+
+  # ---------------------------------------------------------------------------
+  # Translate Statements
+  # ---------------------------------------------------------------------------
+  translate-statements:
+    # translate <lang|None> python [early] [hide] [in store]:
+    - match: '^([ \t]*)(translate)[ \t]+(?:(None)|({{id}}))[ \t]+(python)(?:[ \t]+(early))?(?:[ \t]+(hide))?(?:[ \t]+(in)[ \t]+({{dotted_id}}))?[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.translate.renpy
+        3: constant.language.renpy
+        4: entity.name.type.language.renpy
+        5: keyword.declaration.python.renpy
+        6: storage.modifier.renpy
+        7: storage.modifier.renpy
+        8: keyword.control.flow.in.renpy
+        9: entity.name.namespace.renpy
+        10: punctuation.section.block.begin.renpy
+        11: comment.line.number-sign.renpy
+      embed: scope:source.python
+      embed_scope: meta.embedded.block.python source.python
+      escape: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))(?![ \t]*(?:"""|''''''|```))(?=[ \t]*(?:(?:label|screen|transform|style|layeredimage|image|init|menu|translate|testcase|testsuite|rpy|show|scene|hide|jump|call|with|pause|return|pass|play|queue|stop|camera|window|voice|nvl|python|define|default|extend|if|elif|else|for|while|IF|ELIF|ELSE)\b|\$|["''`]|{{id}}(?:[ \t]+(?:@|-?{{image_component}}))*[ \t]*["''`]))'
+
+    # translate <lang|None> strings:
+    - match: '^([ \t]*)(translate)[ \t]+(?:(None)|({{id}}))[ \t]+(strings)[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.translate.renpy
+        3: constant.language.renpy
+        4: entity.name.type.language.renpy
+        5: keyword.other.translate.renpy
+        6: punctuation.section.block.begin.renpy
+        7: comment.line.number-sign.renpy
+      push: translate-strings-block
+
+    # translate <lang|None> style <name>:
+    - match: '^([ \t]*)(translate)[ \t]+(?:(None)|({{id}}))[ \t]+(style)[ \t]+({{id}})[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.translate.renpy
+        3: constant.language.renpy
+        4: entity.name.type.language.renpy
+        5: storage.type.style.renpy
+        6: entity.name.type.style.base.renpy
+        7: punctuation.section.block.begin.renpy
+        8: comment.line.number-sign.renpy
+      push: style-block
+
+    # translate <lang|None> <label_id>:
+    - match: '^([ \t]*)(translate)[ \t]+(?:(None)|({{id}}))[ \t]+({{dotted_id}})[ \t]*(:)[ \t]*(#.*)?$'
+      captures:
+        2: keyword.declaration.translate.renpy
+        3: constant.language.renpy
+        4: entity.name.type.language.renpy
+        5: variable.function.label.renpy
+        6: punctuation.section.block.begin.renpy
+        7: comment.line.number-sign.renpy
+      push: renpy-block
+
+    # Fallback for near-miss translate headers
+    - match: '^([ \t]*)(translate)[ \t]+(?:(None)|({{id}}))\b'
+      captures:
+        2: keyword.declaration.translate.renpy
+        3: constant.language.renpy
+        4: entity.name.type.language.renpy
+
+  translate-strings-block:
+    - meta_scope: meta.block.translate.strings.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - match: '^([ \t]*)(old|new)\b'
+      captures:
+        2: keyword.other.translate.renpy
+    - include: renpy-strings
+
+  # ---------------------------------------------------------------------------
+  # Automated Testing Sublanguage (Ren'Py 8.5+)
+  # ---------------------------------------------------------------------------
+  test-declarations:
+    - match: '^([ \t]*)(testcase|testsuite)\b'
+      captures:
+        2: storage.type.test.renpy
+      push: [test-block, test-header]
+
+  test-header:
+    - meta_scope: meta.function.test.renpy
+    - match: '\b{{id}}\b'
+      scope: entity.name.function.test.renpy
+    - match: '\('
+      scope: punctuation.section.parameters.begin.renpy
+      push: python-parameters
+    - match: ':'
+      scope: punctuation.section.block.begin.renpy
+      pop: 1
+    - include: comments
+    - match: '$'
+      pop: 1
+
+  test-block:
+    - meta_scope: meta.block.test.renpy
+    - match: '^(?!(?:\1[ \t]+\S|[ \t]*(?:#.*)?$))'
+      pop: 1
+    - include: comments
+    - include: python-blocks
+    - include: one-line-python
+    - include: test-declarations
+    - match: '^([ \t]*)(setup|teardown|(?:before|after)[ \t]+(?:testcase|testsuite))\b'
+      captures:
+        2: storage.type.test.renpy
+      push: condition-to-colon
+    - match: '(?<!\.)\b(?:advance|exit|pass|pause|run|skip|click|drag|move|scroll|keysym|type|assert|screenshot|while|for|break|continue)\b'
+      scope: keyword.control.test.renpy
+    - match: '(?<!\.)\b(?:if|elif|else|until|eval|screen|id|layer|focused|text|expression|label|not|and|or)\b'
+      scope: keyword.other.test.renpy
+    - match: '(?<!\.)\b(?:time|fast|button|pos|to|steps|amount|repeat|raw|timeout|xfail|max_pixel_difference|crop|description|enabled|only|parameter)\b'
+      scope: support.type.property-name.test.renpy entity.other.attribute-name.test.renpy
+    - include: renpy-strings
+    - include: python-inline-expression
+
+  # ---------------------------------------------------------------------------
+  # Ren'Py Strings, Text Tags & Interpolation
+  # (In Ren'Py, non-triple strings may legally span multiple lines.)
+  # ---------------------------------------------------------------------------
+  renpy-strings:
+    - match: '([rR]?)(""")'
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.triple.double.renpy
+        - match: '"""'
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+    - match: "([rR]?)(''')"
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.triple.single.renpy
+        - match: "'''"
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+    - match: '([rR]?)(```)'
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.triple.backtick.renpy
+        - match: '```'
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+    - match: '([rR]?)(")'
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.double.renpy
+        - match: '"'
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+    - match: "([rR]?)(')"
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.single.renpy
+        - match: "'"
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+    - match: '([rR]?)(`)'
+      captures:
+        1: storage.type.string.renpy
+        2: punctuation.definition.string.begin.renpy
+      push:
+        - meta_scope: string.quoted.backtick.renpy
+        - match: '`'
+          scope: punctuation.definition.string.end.renpy
+          pop: 1
+        - include: renpy-string-interior
+
+  renpy-string-interior:
+    # Escaped characters & doubled delimiters (including \[ and \{)
+    - match: '\\(?:["'' n\\\[\{]|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|N\{[A-Za-z0-9 -]+\})|\[\[|\{\{|%%'
+      scope: constant.character.escape.renpy
+    # Python interpolation: [expr!flags:spec]
+    - match: '\['
+      scope: punctuation.section.interpolation.begin.renpy
+      push: renpy-string-interpolation
+    # Text tags: {...}
+    - include: renpy-text-tags
+
+  renpy-string-interpolation:
+    - meta_scope: meta.interpolation.renpy
+    - match: '\]'
+      scope: punctuation.section.interpolation.end.renpy
+      pop: 1
+    - match: '(!)([rstiqulcf]+)'
+      captures:
+        1: punctuation.definition.interpolation.flags.renpy
+        2: storage.modifier.flag.renpy
+    - match: '(:)(?=[^{}\]]*\])'
+      scope: punctuation.separator.format-spec.renpy
+      push:
+        - meta_scope: constant.other.format-spec.renpy
+        - match: '(?=\])'
+          pop: 1
+    - include: python-inline-expression
+    - match: '$'
+      pop: 1
+
+  renpy-text-tags:
+    # Disambiguation / comment tag: {#comment}
+    - match: '(\{)(#)(.*?)(\})'
+      scope: meta.tag.comment.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: comment.block.tag.renpy punctuation.definition.comment.renpy
+        3: comment.block.tag.renpy
+        4: punctuation.definition.tag.end.renpy
+    # Self-closing tags without params
+    - match: '(\{)[ \t]*(nw|done|fast|p|w|clear)[ \t]*(\})'
+      scope: meta.tag.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.definition.tag.end.renpy
+    # Self-closing numeric tags (including {nw=2})
+    - match: '(\{)[ \t]*(nw|p|w|v?space)(=)([+]?\d*(?:\.\d+)?)[ \t]*(\})'
+      scope: meta.tag.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: constant.numeric.renpy
+        5: punctuation.definition.tag.end.renpy
+    # Color tags (valid hex)
+    - match: '(\{)[ \t]*(color|outlinecolor)(=)(#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4}))[ \t]*(\})'
+      scope: meta.tag.color.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: constant.other.color.rgb-value.renpy
+        5: punctuation.definition.tag.end.renpy
+    # Numeric formatting tags
+    - match: '(\{)[ \t]*(alpha|cps|k|size)(=)([*+-]?)(\d*(?:\.\d+)?)[ \t]*(\})'
+      scope: meta.tag.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: keyword.operator.arithmetic.renpy
+        5: constant.numeric.renpy
+        6: punctuation.definition.tag.end.renpy
+    # OpenType feature tag (Ren'Py 8.4+): {feature:liga=0}
+    - match: '(\{)[ \t]*(feature)(:)([A-Za-z0-9_]+)(=)([^}]+?)[ \t]*(\})'
+      scope: meta.tag.feature.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.colon.renpy
+        4: entity.other.attribute-name.renpy
+        5: punctuation.separator.key-value.renpy
+        6: string.unquoted.tag-value.renpy
+        7: punctuation.definition.tag.end.renpy
+    # Anchor / hyperlink tag: {a=jump:label}, {a=call:label}, {a=call_in_new_context:label}, {a=show:screen}, {a=showmenu:screen}, {a=url}
+    - match: '(\{)[ \t]*(a)(=)(?:(jump|call|call_in_new_context)(:)([^}]+?)|(show|showmenu)(:)([^}]+?)|([^}]+?))[ \t]*(\})'
+      scope: meta.tag.anchor.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: keyword.control.flow.renpy
+        5: punctuation.separator.colon.renpy
+        6: variable.function.label.renpy
+        7: keyword.control.flow.renpy
+        8: punctuation.separator.colon.renpy
+        9: variable.function.screen.renpy
+        10: markup.underline.link.renpy
+        11: punctuation.definition.tag.end.renpy
+    # Shader / font / image tags (Ren'Py 8.3+ {shader=...})
+    - match: '(\{)[ \t]*(shader|font|image)(=)([^}]+?)[ \t]*(\})'
+      scope: meta.tag.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: string.unquoted.tag-value.renpy
+        5: punctuation.definition.tag.end.renpy
+    # Simple formatting tags
+    - match: '(\{)[ \t]*(b|i|u|s|plain|alt|noalt|art|rb|rt|bt)[ \t]*(\})'
+      scope: meta.tag.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.definition.tag.end.renpy
+    # Style text tags: {=mystyle}
+    - match: '(\{)(=)([^}\s]+?)[ \t]*(\})'
+      scope: meta.tag.style.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: punctuation.separator.key-value.renpy
+        3: entity.name.type.style.base.renpy
+        4: punctuation.definition.tag.end.renpy
+    # Closing tags
+    - match: '(\{/)[ \t]*([[:alpha:]_][\w:-]*)?(?:(=)([^}]+?))?[ \t]*(\})'
+      scope: meta.tag.end.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.renpy
+        3: punctuation.separator.key-value.renpy
+        4: string.unquoted.tag-value.renpy
+        5: punctuation.definition.tag.end.renpy
+    # Custom user-defined tags
+    - match: '(\{)[ \t]*([[:alpha:]_][\w:-]*)(?:(=)([^}]+?))?[ \t]*(\})'
+      scope: meta.tag.custom.renpy
+      captures:
+        1: punctuation.definition.tag.begin.renpy
+        2: entity.name.tag.custom.renpy
+        3: punctuation.separator.key-value.renpy
+        4: string.unquoted.tag-value.renpy
+        5: punctuation.definition.tag.end.renpy
+
+  # ---------------------------------------------------------------------------
+  # Lightweight, Balanced Python Expressions (for headers, define, ATL, screen)
+  # ---------------------------------------------------------------------------
+  python-expr-eol:
+    - match: '\\$'
+      scope: punctuation.separator.continuation.line.python
+    - include: comments
+    - match: '(?<!\\)$'
+      pop: 1
+    - include: python-inline-expression
+
+  python-parameters:
+    - meta_scope: meta.function.parameters.renpy
+    - match: '\)'
+      scope: punctuation.section.parameters.end.renpy
+      pop: 1
+    - match: '(\*{1,2}|/)'
+      scope: keyword.operator.unpacking.python
+    - match: '({{id}})[ \t]*(?==|,|\)|:)'
+      scope: variable.parameter.python
+    - match: '='
+      scope: keyword.operator.assignment.python
+    - match: ','
+      scope: punctuation.separator.parameters.python
+    - include: python-inline-expression
+    - include: comments
+
+  python-paren-group:
+    - match: '\)'
+      scope: punctuation.section.parens.end.python
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+
+  python-bracket-group:
+    - match: '\]'
+      scope: punctuation.section.brackets.end.python
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+
+  python-brace-group:
+    - match: '\}'
+      scope: punctuation.section.braces.end.python
+      pop: 1
+    - include: python-inline-expression
+    - include: comments
+
+  python-inline-expression:
+    - match: '\('
+      scope: punctuation.section.parens.begin.python
+      push: python-paren-group
+    - match: '\['
+      scope: punctuation.section.brackets.begin.python
+      push: python-bracket-group
+    - match: '\{'
+      scope: punctuation.section.braces.begin.python
+      push: python-brace-group
+    - include: python-strings
+    - match: '(?<!\.)\b(?:True|False|None|Ellipsis|NotImplemented)\b'
+      scope: constant.language.python
+    - match: '(?<!\.)\b{{python_keywords}}\b'
+      scope: keyword.control.flow.python
+    - match: '(?<!\.)\b({{builtin_namespaces}})(\.)({{id}})\b'
+      captures:
+        1: support.module.renpy
+        2: punctuation.accessor.dot.python
+        3: variable.other.member.renpy
+    - match: '(?<!\.)\b{{screen_actions}}\b(?=[ \t]*\()'
+      scope: support.function.renpy
+    - match: '(?<!\.)\b{{python_builtins}}\b(?=[ \t]*\()'
+      scope: support.function.builtin.python
+    - match: '\b({{id}})[ \t]*(?=\()'
+      scope: variable.function.python
+    - match: '(\.)({{id}})\b'
+      captures:
+        1: punctuation.accessor.dot.python
+        2: variable.other.member.python
+    - match: '\b0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*\b'
+      scope: constant.numeric.integer.hexadecimal.python
+    - match: '\b0[oO][0-7](?:_?[0-7])*\b'
+      scope: constant.numeric.integer.octal.python
+    - match: '\b0[bB][01](?:_?[01])*\b'
+      scope: constant.numeric.integer.binary.python
+    - match: '(?<!\w)(?:(?:\d(?:_?\d)*\.(?:\d(?:_?\d)*)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?|\d(?:_?\d)*[eE][+-]?\d(?:_?\d)*)[jJ]?(?!\w)'
+      scope: constant.numeric.float.python
+    - match: '\b\d(?:_?\d)*[jJ]?\b'
+      scope: constant.numeric.integer.decimal.python
+    - match: ':=|==|!=|<=|>=|<<|>>|\*\*|//|[+\-*/%@&|^~<>]=?'
+      scope: keyword.operator.python
+    - match: ','
+      scope: punctuation.separator.sequence.python
+    - match: ':'
+      scope: punctuation.separator.colon.python
+    - match: '\b({{id}})[ \t]*(?==(?!=))'
+      scope: variable.parameter.keyword-argument.python
+
+  python-strings:
+    - match: '([fFrRbBuU]{0,2})(""")'
+      captures:
+        1: storage.type.string.python
+        2: punctuation.definition.string.begin.python
+      push:
+        - meta_scope: string.quoted.triple.double.python
+        - match: '"""'
+          scope: punctuation.definition.string.end.python
+          pop: 1
+        - match: '\\.'
+          scope: constant.character.escape.python
+    - match: "([fFrRbBuU]{0,2})(''')"
+      captures:
+        1: storage.type.string.python
+        2: punctuation.definition.string.begin.python
+      push:
+        - meta_scope: string.quoted.triple.single.python
+        - match: "'''"
+          scope: punctuation.definition.string.end.python
+          pop: 1
+        - match: '\\.'
+          scope: constant.character.escape.python
+    - match: '([fFrRbBuU]{0,2})(")'
+      captures:
+        1: storage.type.string.python
+        2: punctuation.definition.string.begin.python
+      push:
+        - meta_scope: string.quoted.double.python
+        - match: '"'
+          scope: punctuation.definition.string.end.python
+          pop: 1
+        - match: '(?<!\\)$'
+          pop: 1
+        - match: '\\.'
+          scope: constant.character.escape.python
+    - match: "([fFrRbBuU]{0,2})(')"
+      captures:
+        1: storage.type.string.python
+        2: punctuation.definition.string.begin.python
+      push:
+        - meta_scope: string.quoted.single.python
+        - match: "'"
+          scope: punctuation.definition.string.end.python
+          pop: 1
+        - match: '(?<!\\)$'
+          pop: 1
+        - match: '\\.'
+          scope: constant.character.escape.python

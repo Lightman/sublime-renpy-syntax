@@ -1,0 +1,20 @@
+{
+    "scope": "meta.block.test.renpy - string - comment - meta.embedded",
+    "completions": [
+        { "trigger": "testcase", "contents": "testcase ${1:name}:\n\t$0", "annotation": "Ren'Py 8.5 test", "kind": "keyword" },
+        { "trigger": "testsuite", "contents": "testsuite ${1:name}:\n\t$0", "annotation": "Ren'Py 8.5 test", "kind": "keyword" },
+        { "trigger": "setup", "contents": "setup:\n\t$0", "annotation": "test hook", "kind": "keyword" },
+        { "trigger": "teardown", "contents": "teardown:\n\t$0", "annotation": "test hook", "kind": "keyword" },
+        { "trigger": "before testcase", "contents": "before testcase:\n\t$0", "annotation": "test hook", "kind": "keyword" },
+        { "trigger": "after testcase", "contents": "after testcase:\n\t$0", "annotation": "test hook", "kind": "keyword" },
+        { "trigger": "advance until", "contents": "advance until ${1:label \"start\"}$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "click", "contents": "click \"${1:Start}\"$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "scroll", "contents": "scroll \"${1:viewport}\" amount ${2:100}$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "keysym", "contents": "keysym \"${1:K_RETURN}\"$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "type", "contents": "type \"${1:text}\"$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "assert", "contents": "assert ${1:screen \"say\"}$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "screenshot", "contents": "screenshot \"${1:shot.png}\"$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "run", "contents": "run ${1:Start()}$0", "annotation": "test action", "kind": "keyword" },
+        { "trigger": "pause", "contents": "pause ${1:0.5}$0", "annotation": "test action", "kind": "keyword" }
+    ]
+}

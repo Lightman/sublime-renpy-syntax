@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Symbol List - Exclude</string>
+	<key>scope</key>
+	<string>source.renpy entity.name.type.style.base.renpy, source.renpy entity.name.type.image.renpy, source.renpy entity.name.type.language.renpy, source.renpy entity.name.type.audio.channel.renpy, source.renpy entity.name.type.layeredimage.group.renpy, source.renpy entity.name.type.layeredimage.attribute.renpy, source.renpy entity.name.type.layeredimage.variant.renpy, source.renpy entity.name.namespace.renpy, source.renpy entity.name.function.event.renpy, source.renpy entity.name.function.menu.renpy</string>
+	<key>settings</key>
+	<dict>
+		<key>showInSymbolList</key>
+		<integer>0</integer>
+		<key>showInIndexedSymbolList</key>
+		<integer>0</integer>
+	</dict>
+</dict>
+</plist>
