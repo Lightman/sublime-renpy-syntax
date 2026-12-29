@@ -1,22 +1,14 @@
 # RenPy for Sublime Text 4
 
-Modern **Ren'Py 8** (up to **8.6.2** / Python 3.12) syntax highlighting, Goto Symbol indexing, indentation rules, and context-aware completions for **Sublime Text 4**.
+Modern **Ren'Py 8** (up to **8.6.2**) syntax highlighting, indentation, Goto Symbol indexing, and context-aware completions for **Sublime Text 4**.
 
 ## Features
 
-- **Full Ren'Py 8.6+ Syntax Highlighting** (`.rpy` and `.rpym`):
-  - **Embedded Sublime Text 4 Python 3.12+** via Sublime's built-in Python syntax for `python:`, `init [priority] python [early] [hide] [in store]:`, `translate <lang> python:`, and `$` one-line statements — **without** overriding or hijacking Sublime's built-in `.py` syntax.
-  - **ATL & Model-Based Rendering:** All 101 Ren'Py 8.6 ATL properties, custom `u_*` shader uniforms, `gl_texture_*` sampler properties, 3D camera/stage properties, and all built-in warpers and events.
-  - **Screen Language:** Full Ren'Py 8.6 screen property coverage, state/widget prefixes (`selected_hover_*`, `text_*`, `scrollbar_*`, `viewport_*`, `side_*`), modern displayables (`nearrect`, `dismiss`, `areapicker`, `showif`, `drag`/`draggroup`), inline `at transform:` blocks, and multi-line screen parameter lists.
-  - **Style Language:** All 149 Ren'Py 8.6 style properties (including `textshader`, `font_features`, `shaper`, `emoji_font`, `altruby_style`) plus `is`, `take`, `clear`, `del`, and `variant`.
-  - **LayeredImage DSL:** Full Ren'Py 8.4+ syntax including `when` boolean attribute expressions, `group multiple`, `if`/`elif`/`else`, `variant`/`prefix`, dashed/Unicode attribute names, and inline `at transform:` / `image:` ATL blocks.
-  - **Automated Testing DSL (Ren'Py 8.5+):** `testsuite`, `testcase`, `setup`/`teardown`, `before`/`after` hooks, test actions, assertions, and properties.
-  - **Dialogue, Text Tags & Interpolation:** `[expr!flags:spec]` Python interpolation and full text tag highlighting (`{color=#...}`, `{shader=...}`, `{feature:liga=1}`, `{a=jump:...}`, `{#comment}`, `{nw}`, `{p}`, `{w}`, etc.).
-  - **Directives & i18n:** `rpy python 3`, `rpy monologue`, `init offset`, `define`/`default` priorities and `+=`/`|=` operators, `camera`, `show layer`, and `translate` blocks (`strings`, `python`, `style`, labels).
-- **Goto Symbol (`Ctrl+R` / `Ctrl+Shift+R`):** Indexes `label`, `screen`, `transform`, `style`, `layeredimage`, `testcase`, `testsuite`, and Python `def`/`class` definitions inside embedded `python:` blocks.
-- **Context-Aware Completions:** Scoped completions for Ren'Py statements, ATL, LayeredImage, Screen Language, Text Tags, and Ren'Py 8.5 tests.
-- **No conflicts with legacy packages:** If you previously installed the older `Renpy Language` package, uninstall it first to avoid duplicate `.rpy` entries in Sublime's syntax menu.
-- **Note on `_ren.py` files:** Ren'Py 8.1+ `_ren.py` files are pure Python and automatically use Sublime Text's built-in Python syntax.
+- **Ren'Py 8.6+ Syntax Highlighting** (`.rpy`, `.rpym`): Covers core statements, ATL & shaders, Screen and Style languages, LayeredImage (`when`, `group multiple`), the Ren'Py 8.5+ testing DSL (`testsuite`/`testcase`), dialogue, text tags, interpolation, and translations.
+- **Native Embedded Python:** Uses Sublime Text 4's built-in Python syntax for `python:` blocks and `$` statements without overriding `.py` files.
+- **Context-Aware Completions:** Scoped completions for Ren'Py statements, ATL, Screen Language, LayeredImage, text tags, and tests.
+- **Smart Indentation & Comments:** Indentation rules and comment toggling for both Ren'Py blocks and embedded Python.
+- **Goto Symbol (`Ctrl+R` / `Ctrl+Shift+R`):** Indexes labels, screens, transforms, styles, layeredimages, tests, and embedded Python `def`/`class` definitions.
 
 ## Requirements
 
@@ -31,6 +23,8 @@ Modern **Ren'Py 8** (up to **8.6.2** / Python 3.12) syntax highlighting, Goto Sy
 
 ### Manual Installation
 Clone or copy this repository into your Sublime Text `Packages` directory (`Preferences → Browse Packages...`) as a folder named `RenPy`.
+
+> **Note:** If you previously installed the older `Renpy Language` package, uninstall it first to avoid duplicate `.rpy` entries. Ren'Py 8.1+ `_ren.py` files are pure Python and automatically use Sublime Text's built-in Python syntax.
 
 ## Optional Key Bindings
 
