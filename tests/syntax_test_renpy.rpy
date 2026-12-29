@@ -458,6 +458,10 @@ label after_py_docstring:
     )
     $ backslash_comment = 1 # C:\
 #                             ^^^ meta.embedded.line.python source.python comment.line.number-sign.python
+    $ unclosed_str = "oops
+    e "Recovers after unclosed one-line python string"
+#   ^ variable.other.character.renpy - meta.embedded - source.python
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy - meta.embedded
     r"Raw narrator text"
 #   ^ storage.type.string.renpy - variable.other.character.renpy
 #    ^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy

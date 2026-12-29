@@ -212,12 +212,15 @@ contexts:
 
   one-line-python-body:
     - meta_content_scope: meta.embedded.line.python source.python
+    - match: '^(?![ \t]*$|\1[ \t]+\S)'
+      pop: 1
     - match: '(#).*$'
       scope: meta.embedded.line.python source.python comment.line.number-sign.python
       captures:
         1: punctuation.definition.comment.python
       pop: 1
-    - include: Packages/Python/Python.sublime-syntax#line-continuations
+    - match: '\\\r?\n'
+      scope: punctuation.separator.continuation.line.python
     - match: '\r?\n'
       pop: 1
     - include: Packages/Python/Python.sublime-syntax#statements
@@ -349,8 +352,8 @@ contexts:
     # Choice option: "Option text" [(args)] [if cond]:
     - match: '^([ \t]*)(?=(?:r|R)?(?:"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|`(?:\\.|[^`\\])*`|"""(?:\\.|[^\\])*?"""|''''''(?:\\.|[^\\])*?''''''|```(?:\\.|[^\\])*?```){{header_before_colon}}:[ \t]*(?:#.*)?$)'
       push: [renpy-block, menu-option-header]
-    - include: say-statements
     - include: common-statements
+    - include: say-statements
 
   menu-option-header:
     - meta_scope: meta.menu.option.renpy
