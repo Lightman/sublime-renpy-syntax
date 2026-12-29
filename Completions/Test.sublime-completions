@@ -1,5 +1,5 @@
 {
-    "scope": "meta.block.test.renpy - string - comment - meta.embedded",
+    "scope": "meta.block.test.renpy - string - comment - meta.embedded - meta.function - meta.statement",
     "completions": [
         { "trigger": "testcase", "contents": "testcase ${1:name}:\n\t$0", "annotation": "Ren'Py 8.5 test", "kind": "keyword" },
         { "trigger": "testsuite", "contents": "testsuite ${1:name}:\n\t$0", "annotation": "Ren'Py 8.5 test", "kind": "keyword" },

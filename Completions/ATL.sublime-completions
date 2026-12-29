@@ -1,5 +1,5 @@
 {
-    "scope": "meta.block.atl.renpy - string - comment - meta.embedded, meta.block.layeredimage.renpy - string - comment - meta.embedded",
+    "scope": "meta.block.atl.renpy - string - comment - meta.embedded - meta.function - meta.statement",
     "completions": [
         { "trigger": "pos", "contents": "pos (${1:0.5}, ${2:0.5})", "annotation": "ATL", "kind": "variable" },
         { "trigger": "xpos", "contents": "xpos ${1:0.5}", "annotation": "ATL", "kind": "variable" },
@@ -24,7 +24,7 @@
         { "trigger": "yrotate", "contents": "yrotate ${1:0.0}", "annotation": "3D ATL", "kind": "variable" },
         { "trigger": "zrotate", "contents": "zrotate ${1:0.0}", "annotation": "3D ATL", "kind": "variable" },
         { "trigger": "perspective", "contents": "perspective ${1:True}", "annotation": "3D ATL", "kind": "variable" },
-        { "trigger": "point_to", "contents": "point_to ${1:camera}", "annotation": "3D ATL", "kind": "variable" },
+        { "trigger": "point_to", "contents": "point_to ${1:Camera()}", "annotation": "3D ATL", "kind": "variable" },
         { "trigger": "alpha", "contents": "alpha ${1:1.0}", "annotation": "ATL", "kind": "variable" },
         { "trigger": "additive", "contents": "additive ${1:0.0}", "annotation": "ATL", "kind": "variable" },
         { "trigger": "blur", "contents": "blur ${1:0.0}", "annotation": "shader ATL", "kind": "variable" },
@@ -55,10 +55,6 @@
         { "trigger": "contains", "contents": "contains:\n\t$0", "annotation": "ATL block", "kind": "keyword" },
         { "trigger": "on", "contents": "on ${1:show}:\n\t$0", "annotation": "ATL event", "kind": "keyword" },
         { "trigger": "repeat", "contents": "repeat", "annotation": "ATL", "kind": "keyword" },
-        { "trigger": "pause", "contents": "pause ${1:1.0}", "annotation": "ATL", "kind": "keyword" },
-        { "trigger": "group", "contents": "group ${1:name}:\n\t$0", "annotation": "layeredimage", "kind": "keyword" },
-        { "trigger": "group multiple", "contents": "group multiple ${1:name}:\n\t$0", "annotation": "layeredimage", "kind": "keyword" },
-        { "trigger": "attribute", "contents": "attribute ${1:name} ${2:default}:\n\t\"$0\"", "annotation": "layeredimage", "kind": "keyword" },
-        { "trigger": "when", "contents": "when ${1:attribute}$0", "annotation": "Ren'Py 8.4 layeredimage", "kind": "keyword" }
+        { "trigger": "pause", "contents": "pause ${1:1.0}", "annotation": "ATL", "kind": "keyword" }
     ]
 }

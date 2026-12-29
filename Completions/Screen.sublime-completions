@@ -1,5 +1,5 @@
 {
-    "scope": "meta.block.screen.renpy - string - comment - meta.embedded - meta.block.atl.renpy",
+    "scope": "meta.block.screen.renpy - string - comment - meta.embedded - meta.block.atl.renpy - meta.function - meta.statement",
     "completions": [
         { "trigger": "frame", "contents": "frame:\n\t$0", "annotation": "screen widget", "kind": "keyword" },
         { "trigger": "fixed", "contents": "fixed:\n\t$0", "annotation": "screen widget", "kind": "keyword" },

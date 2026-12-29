@@ -422,3 +422,138 @@ translate french python early hide in store.i18n:
 #                                     ^^^^^^^^^^ entity.name.namespace.renpy
     translated_flag = True
 #   ^^^^^^^^^^^^^^^ meta.embedded.block.python source.python
+
+# --- Final Review Regression Tests (C1, C2, M1-M8, Minors) ---
+
+init python:
+    doc = """
+Hello
+if you continue
+return to start
+"quoted line"
+"""
+#^^ meta.embedded.block.python source.python string.quoted.double.block.python
+    after_doc = 42
+#   ^^^^^^^^^ meta.embedded.block.python source.python
+
+label after_py_docstring:
+#^^^^ storage.type.function.label.renpy - meta.embedded - string
+#     ^^^^^^^^^^^^^^^^^^ entity.name.function.label.renpy
+    python:
+        x = 1
+    """Monologue right after python block"""
+#   ^^^ string.quoted.triple.double.renpy - meta.embedded
+    python:
+        y = 2
+    character.e "Dotted speaker after python"
+#   ^^^^^^^^^^^ variable.other.character.renpy - meta.embedded
+#               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy
+
+    $ ectc = Character(
+#   ^ keyword.operator.python.renpy
+        "Eileen",
+#       ^^^^^^^^ meta.embedded.line.python source.python string.quoted.double.python
+        color=(200, 255, 200, 255),
+#       ^^^^^ meta.embedded.line.python source.python
+    )
+    $ backslash_comment = 1 # C:\
+#                             ^^^ meta.embedded.line.python source.python comment.line.number-sign.python
+    r"Raw narrator text"
+#   ^ storage.type.string.renpy - variable.other.character.renpy
+#    ^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy
+    store.chars.alice "Custom dotted store speaker"
+#   ^^^^^^^^^^^^^^^^^ variable.other.character.renpy
+    e `Escaped backtick \` stays inside string`
+#                       ^^ string.quoted.backtick.renpy constant.character.escape.renpy
+#                          ^^^^^ string.quoted.backtick.renpy
+    e "Hex without hash {color=ff0000}red{/color}" (multiple=2)
+#                              ^^^^^^ meta.tag.color.renpy constant.other.color.rgb-value.renpy
+#                                                   ^^^^^^^^ variable.parameter.keyword-argument.python
+#                                                           ^ keyword.operator.assignment.python
+    menu:
+        "Caption with comment:" # Note: not a choice
+#       ^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy - meta.menu.option.renpy
+        "Real choice":
+#       ^^^^^^^^^^^^^ meta.menu.option.renpy string.quoted.double.renpy
+            pass
+
+init python hide early in Namespace:
+#^^^ keyword.declaration.init.renpy
+#    ^^^^^^ keyword.declaration.python.renpy
+#           ^^^^ storage.modifier.renpy
+#                ^^^^^ storage.modifier.renpy
+#                      ^^ keyword.control.flow.in.renpy
+#                         ^^^^^^^^^ entity.name.namespace.renpy
+    def non_canonical_order(name):
+#   ^^^ meta.embedded.block.python source.python keyword.declaration.function.python
+        return name
+
+translate french python hide early in store.i18n:
+#^^^^^^^^ keyword.declaration.translate.renpy
+#                ^^^^^^ keyword.declaration.python.renpy
+#                       ^^^^ storage.modifier.renpy
+#                            ^^^^^ storage.modifier.renpy
+#                                     ^^^^^^^^^^ entity.name.namespace.renpy
+    x = 1
+#   ^ meta.embedded.block.python source.python
+
+style selected_props_test:
+    selected_color "#ff0"
+#   ^^^^^^^^^^^^^^ meta.block.style.renpy support.type.property-name.style.renpy
+    del selected_background
+#   ^^^ meta.block.style.renpy keyword.other.style.renpy
+#       ^^^^^^^^^^^^^^^^^^^ meta.block.style.renpy support.type.property-name.style.renpy
+
+screen param_and_widget_test(title: str = "Menu", scroll=None, active=True, val=my_const):
+#                            ^^^^^ variable.parameter.python
+#                                   ^^^ - variable.parameter.python
+#                                                 ^^^^^^ variable.parameter.python
+#                                                        ^^^^ constant.language.python - variable.parameter.python
+#                                                              ^^^^^^ variable.parameter.python
+#                                                                     ^^^^ constant.language.python - variable.parameter.python
+#                                                                           ^^^ variable.parameter.python
+#                                                                               ^^^^^^^^ - variable.parameter.python
+    textbutton "OK":
+        default True
+#       ^^^^^^^ meta.block.screen.renpy support.type.property-name.screen.renpy - keyword.declaration.renpy
+    input value ScreenVariableInputValue("name")
+#               ^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.screen.renpy support.function.renpy
+    text _("Hello {color=#ff0}world{/color} [player]")
+#        ^ meta.block.screen.renpy support.function.translate.renpy
+#                 ^ meta.block.screen.renpy string.quoted.double.renpy meta.tag.color.renpy punctuation.definition.tag.begin.renpy
+#                                           ^ meta.block.screen.renpy string.quoted.double.renpy punctuation.section.interpolation.begin.renpy
+    frame:
+        has vbox at transform:
+#       ^^^ meta.block.screen.renpy keyword.other.screen.renpy
+#                ^^ meta.block.screen.renpy keyword.control.flow.at.renpy
+#                   ^^^^^^^^^ meta.block.screen.renpy storage.type.transform.renpy
+            alpha 0.5
+#           ^^^^^ meta.block.atl.renpy entity.other.attribute-name.atl.renpy
+
+layeredimage when_and_group_test:
+    group image:
+#   ^^^^^ meta.block.layeredimage.renpy keyword.declaration.group.renpy - meta.block.atl.renpy
+#         ^^^^^ meta.block.layeredimage.renpy entity.name.type.layeredimage.group.renpy - meta.block.atl.renpy
+        attribute happy:
+#       ^^^^^^^^^ meta.block.layeredimage.renpy keyword.declaration.attribute.renpy - meta.block.atl.renpy
+            "eileen_happy.png"
+    attribute glasses when (happy or sad) at transform:
+#                     ^^^^ keyword.control.conditional.when.renpy
+#                                         ^^ keyword.control.flow.at.renpy
+#                                            ^^^^^^^^^ storage.type.transform.renpy
+        alpha 0.5
+#       ^^^^^ meta.block.atl.renpy entity.other.attribute-name.atl.renpy
+    attribute hat when (happy or sad) default:
+#                                     ^^^^^^^ keyword.other.layeredimage.renpy - meta.layeredimage.when.renpy
+        "hat.png"
+    attribute coat when (happy or sad) pos (10, 20):
+#                                      ^^^ entity.other.attribute-name.atl.renpy - entity.name.type.layeredimage.attribute.renpy
+        "coat.png"
+    attribute scar when at-home:
+#                       ^^^^^^^ meta.layeredimage.when.renpy entity.name.type.layeredimage.attribute.renpy
+        "scar.png"
+    attribute mask "#1" at transform:
+#                       ^^ keyword.control.flow.at.renpy
+#                          ^^^^^^^^^ storage.type.transform.renpy
+        zoom 0.9
+#       ^^^^ meta.block.atl.renpy entity.other.attribute-name.atl.renpy
