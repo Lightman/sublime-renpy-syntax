@@ -20,7 +20,7 @@ Modern **Ren'Py 8** (up to **8.6.2** / Python 3.12) syntax highlighting, Goto Sy
 
 ## Requirements
 
-- **Sublime Text 4** (Build 4092+ / 4107+ required for syntax version 2 and completion annotations).
+- **Sublime Text 4** (Build 4107+ required for syntax version 2 and completion annotations).
 
 ## Installation
 
