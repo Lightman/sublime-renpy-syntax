@@ -15,6 +15,8 @@
         { "trigger": "cps", "contents": "cps=${1:30}}$2{/cps}", "annotation": "text speed", "kind": "markup" },
         { "trigger": "shader", "contents": "shader=${1:dissolve}}$2{/shader}", "annotation": "Ren'Py 8.3 text shader", "kind": "markup" },
         { "trigger": "feature", "contents": "feature:${1:liga}=${2:1}}$3{/feature}", "annotation": "Ren'Py 8.4 OpenType", "kind": "markup" },
+        { "trigger": "axis", "contents": "axis:${1:weight}=${2:700}}$3{/axis}", "annotation": "Ren'Py 8.4 variable font", "kind": "markup" },
+        { "trigger": "instance", "contents": "instance=${1:heavy}}$2{/instance}", "annotation": "Ren'Py 8.4 variable font", "kind": "markup" },
         { "trigger": "a", "contents": "a=${1:jump:label}}$2{/a}", "annotation": "hyperlink", "kind": "markup" },
         { "trigger": "image", "contents": "image=${1:icon.png}}", "annotation": "inline image", "kind": "markup" },
         { "trigger": "rb", "contents": "rb}$1{/rb}{rt}$2{/rt}", "annotation": "ruby base+top", "kind": "markup" },

@@ -49,7 +49,7 @@ Per Package Control guidelines, this package does not define active key bindings
 
 ## Running Syntax Tests
 
-When developing from a git clone installed as `Packages/RenPy` (note: `tests/` is excluded from Package Control releases via `.gitattributes`), open `tests/syntax_test_renpy.rpy` or any `tests/syntax_test_indent_*.rpy` file in Sublime Text 4 and run **Build (`Ctrl+Shift+B` → Syntax Tests)**.
+When developing from a git clone installed as `Packages/RenPy` (note: `tests/` is excluded from Package Control releases via `.gitattributes`), open `RenPy.sublime-syntax` (to run all test suites) or any `tests/syntax_test_*.rpy` file in Sublime Text 4 and run **Build (`Ctrl+Shift+B` → Syntax Tests)**.
 
 ## Credits & License
 

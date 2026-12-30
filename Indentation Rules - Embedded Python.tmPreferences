@@ -12,11 +12,15 @@
 			^[ \t]*
 			(?:
 				(?:
-					  init|python|translate
-					| if|elif|else|for|while|try|except|finally|with|def|class|match|case|async[ \t]+(?:def|for|with)
-				)\b
+					(?:
+						  init|python|translate
+						| if|elif|else|for|while|try|except|finally|with|def|class|match|case|async[ \t]+(?:def|for|with)
+					)\b
+					| \)
+				)
+				(?:[^\#\n"']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')*:[ \t]*(?:\#.*)?$
+				| (?:[^\#\n"']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')*[\{\[][ \t]*(?:\#.*)?$
 			)
-			(?:[^\#\n"']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')*:[ \t]*(?:\#.*)?$
 		]]></string>
 		<key>unIndentedLinePattern</key>
 		<string>^\s*(?:#.*)?$</string>

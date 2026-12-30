@@ -24,6 +24,11 @@ layeredimage hero:
         attribute casual:
             "hero_casual.png"
 
+layeredimage side eileen:
+#            @@@@@@@@@@@ definition
+    always:
+        "side_eileen.png"
+
 testsuite core_suite:
 #         @@@@@@@@@@ definition
     testcase boot_test:

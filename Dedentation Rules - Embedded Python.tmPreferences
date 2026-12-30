@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Dedentation Rules - Embedded Python</string>
+	<key>scope</key>
+	<string>meta.embedded.block.python source.python - meta.disable-dedentation</string>
+	<key>settings</key>
+	<dict>
+		<key>decreaseIndentPattern</key>
+		<string><![CDATA[(?x)
+			^[ \t]*
+			(?:
+				(?:case\b[ \t]*[^=:\#\n]|(?:elif|else|except|finally)\b)
+				(?:[^\#\n"']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')*:[ \t]*(?:\#.*)?$
+				| [\)\]\}]
+			)
+		]]></string>
+	</dict>
+</dict>
+</plist>

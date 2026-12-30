@@ -561,3 +561,185 @@ layeredimage when_and_group_test:
 #                          ^^^^^^^^^ storage.type.transform.renpy
         zoom 0.9
 #       ^^^^ meta.block.atl.renpy entity.other.attribute-name.atl.renpy
+
+# --- Audit Regression Tests ---
+
+define cont_str = "hello \
+world"
+#^^^^ string.quoted.double.python
+#    ^ string.quoted.double.python punctuation.definition.string.end.python
+
+define unclosed_dbl_bs = "oops\\
+#                             ^^ string.quoted.double.python constant.character.escape.python
+label after_unclosed_bs:
+#^^^^ storage.type.function.label.renpy - string
+#     ^^^^^^^^^^^^^^^^^ entity.name.function.label.renpy
+    pass
+
+define comment_bs = 1 # C:\
+label after_comment_bs:
+#^^^^ storage.type.function.label.renpy
+#     ^^^^^^^^^^^^^^^^ entity.name.function.label.renpy
+    pass
+
+define tr_dunder = __("Hello {b}world{/b}")
+#                  ^^ support.function.translate.renpy
+#                             ^ string.quoted.double.renpy meta.tag.renpy entity.name.tag.renpy
+
+define kw_space = Character(color = "#fff")
+#                           ^^^^^ variable.parameter.keyword-argument.python
+#                                ^ - variable.parameter.keyword-argument.python
+
+translate french style default font "f.ttf"
+#^^^^^^^^ keyword.declaration.translate.renpy
+#         ^^^^^^ entity.name.type.language.renpy
+#                ^^^^^ storage.type.style.renpy
+#                      ^^^^^^^ entity.name.type.style.base.renpy
+#                              ^^^^ support.type.property-name.style.renpy
+
+translate french style my_text is default:
+#                ^^^^^ storage.type.style.renpy
+#                      ^^^^^^^ entity.name.type.style.base.renpy
+#                              ^^ keyword.other.style.renpy
+#                                 ^^^^^^^ entity.name.type.style.base.renpy
+    color "#fff"
+#   ^^^^^ meta.block.style.renpy support.type.property-name.style.renpy - variable.other.character.renpy
+
+label audit_regressions:
+    #region Indented Region
+#^^^ - comment.line.number-sign.renpy
+#   ^^^^^^^ comment.line.number-sign.renpy punctuation.definition.tag.region.renpy
+    #endregion
+
+    $ same_indent_sum = 1 + \
+    2
+#   ^ meta.embedded.line.python source.python meta.number.integer.decimal.python constant.numeric.value.python
+    $ after_expr_cont = "hi" \
+        + "there"
+#       ^ meta.embedded.line.python source.python keyword.operator.arithmetic.python
+
+    if a and \
+        b:
+#        ^ punctuation.section.block.begin.renpy
+        e "hi" \
+            with dissolve
+#           ^^^^ meta.statement.say.renpy keyword.control.flow.renpy
+
+    e "Hello [name"
+#                 ^ string.quoted.double.renpy punctuation.definition.string.end.renpy - meta.interpolation.renpy
+    e "Recovers after unclosed interpolation"
+#   ^ variable.other.character.renpy - string
+#     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.renpy
+
+    e "Wait {a=foo" (x={1})
+#                 ^ string.quoted.double.renpy punctuation.definition.string.end.renpy - meta.tag.anchor.renpy
+#                    ^ variable.parameter.keyword-argument.python - string
+    e "Hello {col world {b}bold{/b}"
+#            ^^^^ meta.tag.unclosed.renpy
+#                        ^ meta.tag.renpy entity.name.tag.renpy
+    e "Hello {col= world {b}bold{/b}"
+#            ^^^^^ meta.tag.custom.renpy
+#                         ^ meta.tag.renpy entity.name.tag.renpy
+    e "{#It's ok}"
+#      ^^^^^^^^^^ meta.tag.comment.renpy
+    e '{#Say "hi"}'
+#      ^^^^^^^^^^^ meta.tag.comment.renpy
+    e "Say \"hi\" \\"
+#          ^^ constant.character.escape.renpy
+#                 ^^ constant.character.escape.renpy
+#                   ^ punctuation.definition.string.end.renpy
+    e """Say "hi" {b}bold{/b}"""
+#                  ^ string.quoted.triple.double.renpy meta.tag.renpy entity.name.tag.renpy
+    e r"C:\new\[var]\{b}[[lit]]"
+#         ^^^^ string.quoted.double.renpy - constant.character.escape.renpy
+#              ^ string.quoted.double.renpy meta.interpolation.renpy punctuation.section.interpolation.begin.renpy
+#                    ^ string.quoted.double.renpy meta.tag.renpy punctuation.definition.tag.begin.renpy
+#                       ^^ string.quoted.double.renpy constant.character.escape.renpy
+    e "{axis:weight=200}{instance=heavy}{=my_style}x{/=my_style}{bt}"
+#       ^^^^ meta.tag.feature.renpy entity.name.tag.renpy
+#            ^^^^^^ meta.tag.feature.renpy entity.other.attribute-name.renpy
+#                        ^^^^^^^^ meta.tag.renpy entity.name.tag.renpy
+#                                                      ^^^^^^^^ meta.tag.end.renpy entity.name.type.style.base.renpy
+#                                                                ^^ meta.tag.custom.renpy entity.name.tag.custom.renpy
+
+    show bg phone screen at left
+#                 ^^^^^^ - keyword.other.screen.renpy
+#                        ^^ keyword.control.flow.renpy - variable.function.screen.renpy
+    hide bg phone screen with dissolve
+#                 ^^^^^^ - keyword.other.screen.renpy
+#                        ^^^^ keyword.control.flow.renpy - variable.function.screen.renpy
+    show text "Hi {b}world{/b}" at truecenter
+#        ^^^^ keyword.other.text.renpy
+#                  ^ string.quoted.double.renpy meta.tag.renpy entity.name.tag.renpy
+    call screen my_scr with fade
+#               ^^^^^^ variable.function.screen.renpy
+#                      ^^^^ keyword.control.flow.renpy
+#                           ^^^^ - variable.function.label.renpy
+    jump expression obj.target
+#        ^^^^^^^^^^ keyword.control.flow.renpy
+#                   ^^^ - variable.function.label.renpy
+#                       ^^^^^^ variable.other.member.python - variable.function.label.renpy
+    call expression get_lbl() pass (1, 2) from _call_1
+#                   ^^^^^^^ variable.function.python - variable.function.label.renpy
+#                             ^^^^ keyword.control.flow.renpy
+#                                         ^^^^ keyword.control.flow.renpy
+#                                              ^^^^^^^ variable.function.label.renpy
+    call my_lbl with dissolve
+#        ^^^^^^ variable.function.label.renpy
+#               ^^^^ keyword.control.flow.renpy
+#                    ^^^^^^^^ - variable.function.label.renpy
+    play music "bgm/[01]_theme.ogg"
+#              ^^^^^^^^^^^^^^^^^^^^ string.quoted.double.python - meta.interpolation.renpy
+
+    menu:
+        "Go" if room == "hall [not_interp]":
+#       ^^^^ meta.menu.option.renpy string.quoted.double.renpy
+#                       ^^^^^^^^^^^^^^^^^^^ meta.menu.option.renpy string.quoted.double.python - meta.interpolation.renpy
+            pass
+        """She said "hello""":
+#       ^^^^^^^^^^^^^^^^^^^^^ meta.menu.option.renpy string.quoted.triple.double.renpy
+            pass
+
+screen say(
+#      ^^^ entity.name.function.screen.builtin.renpy support.function.builtin.renpy
+    who,
+    what
+#   ^^^^ variable.parameter.python
+):
+    for item in items index item.id:
+#                     ^^^^^ meta.block.screen.renpy keyword.other.screen.renpy
+        textbutton "Foo" style style.button["Foo"] action Function(renpy.notify, "hi")
+#                        ^^^^^ meta.block.screen.renpy variable.parameter.screen.renpy
+#                              ^^^^^ meta.block.screen.renpy support.module.renpy
+#                                    ^^^^^^ meta.block.screen.renpy variable.other.member.python
+#                                                                  ^^^^^ meta.block.screen.renpy support.module.renpy
+        text obj.method()
+#                ^^^^^^ meta.block.screen.renpy variable.function.python
+    for index in range(10):
+#       ^^^^^ meta.block.screen.renpy - keyword.other.screen.renpy
+        text str(index)
+    textbutton "Go" action Jump("start") at transform:
+#                   ^^^^^^ meta.block.screen.renpy meta.statement.screen.renpy variable.parameter.screen.renpy
+        alpha 0.5
+#       ^^^^^ meta.block.atl.renpy entity.other.attribute-name.atl.renpy
+
+screen start(x = 1):
+#      ^^^^^ entity.name.function.screen.renpy - support.function.builtin.renpy
+#            ^ variable.parameter.python
+#             ^ - variable.parameter.python
+    pass
+
+transform extra_events:
+    on default, insensitive, selected, selected_insensitive:
+#      ^^^^^^^ support.function.event.renpy
+#               ^^^^^^^^^^^ support.function.event.renpy
+#                            ^^^^^^^^ support.function.event.renpy
+#                                      ^^^^^^^^^^^^^^^^^^^^ support.function.event.renpy
+        alpha 0.5
+
+testsuite depth_suite:
+    before testcase depth 0:
+#                   ^^^^^ meta.block.test.renpy support.type.property-name.test.renpy
+        if screen "say":
+#                      ^ meta.block.test.renpy punctuation.section.block.begin.renpy
+            pass

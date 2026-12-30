@@ -1,14 +1,14 @@
 {
-    "scope": "meta.block.layeredimage.renpy - meta.block.atl.renpy - string - comment - meta.embedded - meta.function - meta.statement",
+    "scope": "meta.block.layeredimage.renpy - meta.block.atl.renpy - meta.layeredimage.when - string - comment - meta.embedded - meta.function - meta.statement",
     "completions": [
         { "trigger": "always", "contents": "always:\n\t\"$0\"", "annotation": "layeredimage", "kind": "keyword" },
         { "trigger": "group", "contents": "group ${1:name}:\n\t$0", "annotation": "layeredimage", "kind": "keyword" },
         { "trigger": "group multiple", "contents": "group multiple ${1:name}:\n\t$0", "annotation": "Ren'Py 8.4 layeredimage", "kind": "keyword" },
         { "trigger": "attribute", "contents": "attribute ${1:name} ${2:default}:\n\t\"$0\"", "annotation": "layeredimage", "kind": "keyword" },
         { "trigger": "when", "contents": "when ${1:attribute}$0", "annotation": "Ren'Py 8.4 layeredimage", "kind": "keyword" },
-        { "trigger": "auto", "contents": "auto \"${1:image_%s.png}\"", "annotation": "layeredimage", "kind": "keyword" },
-        { "trigger": "variant", "contents": "variant \"${1:name}\"", "annotation": "layeredimage", "kind": "keyword" },
-        { "trigger": "prefix", "contents": "prefix \"${1:prefix}\"", "annotation": "layeredimage", "kind": "keyword" },
+        { "trigger": "auto", "contents": "auto", "annotation": "layeredimage", "kind": "keyword" },
+        { "trigger": "variant", "contents": "variant ${1:name}", "annotation": "layeredimage", "kind": "keyword" },
+        { "trigger": "prefix", "contents": "prefix ${1:prefix}", "annotation": "layeredimage", "kind": "keyword" },
         { "trigger": "if_all", "contents": "if_all ${1:attribute}", "annotation": "layeredimage", "kind": "variable" },
         { "trigger": "if_any", "contents": "if_any ${1:attribute}", "annotation": "layeredimage", "kind": "variable" },
         { "trigger": "if_not", "contents": "if_not ${1:attribute}", "annotation": "layeredimage", "kind": "variable" },
