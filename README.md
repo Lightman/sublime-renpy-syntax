@@ -22,7 +22,11 @@ Modern **Ren'Py 8** (up to **8.6.2**) syntax highlighting, indentation, Goto Sym
 3. Search for **RenPy** and press Enter.
 
 ### Manual Installation
-Clone or copy this repository into your Sublime Text `Packages` directory (`Preferences → Browse Packages...`) as a folder named `RenPy`.
+1. Download the **Source code (zip)** from the [latest release](https://github.com/Lightman/sublime-renpy-syntax/releases/latest).
+2. Open Sublime Text's `Packages` directory (`Preferences → Browse Packages...`).
+3. Extract the archive into `Packages` and rename the extracted folder to `RenPy`.
+
+*(Alternatively, `git clone` this repository directly into `Packages/RenPy`.)*
 
 > **Note:** If you previously installed the older `Renpy Language` package, uninstall it first to avoid duplicate `.rpy` entries. Ren'Py 8.1+ `_ren.py` files are pure Python and automatically use Sublime Text's built-in Python syntax.
 
